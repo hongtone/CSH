@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>의원 정부사업 한눈에</title>
+<meta name="claude:search" content="의원 선생님을 위한 2027년 정부 사업·평가·신고·점검 일정 안내 페이지입니다. 월별 달력에서 날짜별 일정을 보고, 항목마다 대상·할 일·불이익을 확인하며, 체크리스트로 챙길 일을 표시합니다. 남색 머리말과 하단 탭이 있는 모바일 앱 형태의 일정 안내판입니다.">
+<meta name="description" content="의원 선생님을 위한 정부 사업·평가·신고·점검 일정 안내">
+<meta name="theme-color" content="#124D7B">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+:root{
+  color-scheme:light;
+  --navy:#124D7B; --navy2:#0E3F66; --ink:#102B46; --body:#2A3D50; --muted:#5F7386; --faint:#8A9BAA; --sky:#2B9BD0;
+  --pale:#E8F3FA; --line:#E1E8EE; --bg:#F3F6F9; --card:#fff;
+  --must:#C8372D; --must-bg:#FDEDEB; --chg:#B76E00; --chg-bg:#FFF3DF;
+  --rec:#1E8556; --rec-bg:#E6F4EC; --prep:#2B87BC; --prep-bg:#E6F2FA;
+  --sun:#D2453A; --sat:#2F6FB5;
+  --r:16px; --nav:64px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);
+  font-family:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word;letter-spacing:-0.01em;
+  padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+b.n{font-weight:700;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* 머리말 */
+.top{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 26px;border-bottom:4px solid var(--sky)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand img{height:15px;width:auto;display:block}
+.brand .today{font-size:13px;color:#C9DEEE;font-weight:600}
+.top h1{margin:0;font-size:25px;line-height:1.3;font-weight:800;letter-spacing:-0.025em}
+.top .sub{margin:6px 0 0;font-size:14.5px;color:#D7E6F2}
+
+main{padding:16px 0 8px}
+.view[hidden]{display:none}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 2px 10px}
+.sec-h h2{margin:0;font-size:18px;font-weight:800;color:var(--ink)}
+.sec-h .more{font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap}
+.sec-h p{margin:0;font-size:13px;color:var(--muted)}
+.card{background:var(--card);border-radius:var(--r);box-shadow:0 1px 2px rgba(16,43,70,.06),0 0 0 1px var(--line)}
+
+/* 구분 라벨·점 */
+.cat{display:inline-block;font-size:12px;font-weight:700;line-height:1;padding:5px 8px;border-radius:6px;white-space:nowrap}
+.c-필수{color:var(--must);background:var(--must-bg)}
+.c-제도변경{color:var(--chg);background:var(--chg-bg)}
+.c-권고{color:var(--rec);background:var(--rec-bg)}
+.c-상시{color:var(--prep);background:var(--prep-bg)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.d-필수{background:var(--must)} .d-제도변경{background:var(--chg)} .d-권고{background:var(--rec)} .d-상시{background:var(--prep)}
+.dot.end{background:#fff!important;box-shadow:inset 0 0 0 1.6px var(--faint)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 7px;line-height:1.2;background:#fff;white-space:nowrap}
+.dd{display:inline-block;font-size:12.5px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.2;white-space:nowrap}
+.dd.u{background:var(--must);color:#fff} .dd.s{background:var(--navy);color:#fff} .dd.l{background:#EEF2F6;color:var(--muted)}
+
+/* 홈: 가장 가까운 일정 */
+.hero{display:flex;gap:14px;padding:16px}
+.hero .big{flex:0 0 76px;height:76px;border-radius:14px;background:var(--must);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.hero .big.s{background:var(--navy)}
+.hero .big b{font-size:24px;font-weight:800}
+.hero .big small{font-size:12px;font-weight:600;opacity:.9;margin-top:3px}
+.hero .info{flex:1;min-width:0}
+.hero .k{font-size:13px;font-weight:700;color:var(--muted)}
+.hero .date{font-size:17px;font-weight:800;color:var(--ink);margin-top:1px}
+.hero .its{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.hero .its button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:12px;background:#F6F9FB}
+.hero .its .t{display:block;font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
+.hero .its .s{display:block;font-size:14px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* 일정 행 (홈·달력 공용) */
+.rows{padding:4px 0}
+.row{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px 12px 12px;position:relative}
+.row + .row{border-top:1px solid #EEF2F6}
+.row .dbox{width:52px;text-align:center;line-height:1.15}
+.row .dbox b{display:block;font-size:20px;font-weight:800;color:var(--ink)}
+.row .dbox small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.row .dbox.mo b{font-size:13.5px;font-weight:800;color:var(--navy);padding-top:2px}
+.row .dbox.mo small{font-size:11.5px}
+.row .txt{min-width:0}
+.row .txt .t{display:block;font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.row .txt .m{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.row.end .txt .t{font-weight:600;color:var(--body)}
+.row.past{opacity:.5}
+.emptyrow{padding:18px 16px;color:var(--muted);font-size:14.5px}
+
+/* 홈: 분류 타일 */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;padding:14px;border-radius:var(--r);background:#fff;box-shadow:0 1px 2px rgba(16,43,70,.06),0 0 0 1px var(--line)}
+.tile .n{font-size:26px;font-weight:800;color:var(--ink);line-height:1.1}
+.tile .n small{font-size:14px;font-weight:700;color:var(--muted);margin-left:2px}
+.tile .l{display:block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--ink)}
+.tile .cat{margin-bottom:10px}
+
+/* 달력 */
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 6px}
+.mhead h2{margin:0;font-size:19px;font-weight:800;color:var(--ink)}
+.mnav{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#F3F6F9}
+.mnav:disabled{opacity:.3}
+.mnav i{display:block;width:9px;height:9px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin-left:4px}
+.mnav.nx i{transform:rotate(-135deg);margin:0 4px 0 0}
+.mchips{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;scroll-snap-type:x proximity}
+.mchips::-webkit-scrollbar{display:none}
+.mchip{flex:0 0 auto;scroll-snap-align:center;min-width:54px;padding:6px 10px 7px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:center;line-height:1.15}
+.mchip small{display:block;font-size:10.5px;color:var(--faint);font-weight:600;height:12px}
+.mchip b{display:block;font-size:14.5px;font-weight:800;color:var(--ink)}
+.mchip .cnt{display:block;font-size:11px;font-weight:700;color:var(--navy);margin-top:2px;height:13px}
+.mchip.empty .cnt{color:var(--faint);font-weight:500}
+.mchip[aria-pressed="true"]{background:var(--navy);box-shadow:none}
+.mchip[aria-pressed="true"] b,.mchip[aria-pressed="true"] small,.mchip[aria-pressed="true"] .cnt{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);padding:2px 8px 10px}
+.grid .wd{text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);padding:6px 0}
+.grid .wd:first-child{color:var(--sun)} .grid .wd:nth-child(7){color:var(--sat)}
+.cell{height:54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:5px;border-radius:12px;position:relative}
+.cell .num{width:30px;height:30px;line-height:30px;text-align:center;border-radius:50%;font-size:15px;font-weight:600;color:var(--ink)}
+.cell.sun .num{color:var(--sun)} .cell.sat .num{color:var(--sat)}
+.cell.has .num{font-weight:800;background:#EAF3FA}
+.cell.today .num{box-shadow:inset 0 0 0 2px var(--sky)}
+.cell.sel .num{background:var(--navy);color:#fff;box-shadow:none}
+.cell .dots{display:flex;gap:3px;height:8px;margin-top:3px}
+.cell .dots .dot{width:6px;height:6px;flex-basis:6px}
+.cell.pastd .num{color:#A9B6C1}
+.cell:not(.has){cursor:default}
+.legend2{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px 12px;border-top:1px solid #EEF2F6;font-size:12.5px;color:var(--muted)}
+.legend2 span{display:inline-flex;align-items:center;gap:5px}
+.listh{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 8px}
+.listh h3{margin:0;font-size:16.5px;font-weight:800;color:var(--ink)}
+.listh button{font-size:14px;font-weight:700;color:var(--navy)}
+.subh{padding:12px 14px 4px;font-size:13px;font-weight:800;color:var(--muted)}
+
+/* 전체 항목 */
+.search{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:0;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.search:focus{outline:none;box-shadow:0 0 0 2px var(--sky)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px 0 2px;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--body);background:#fff;box-shadow:0 0 0 1px var(--line)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:none}
+.chip small{font-weight:600;opacity:.75;margin-left:4px}
+.grph{margin:22px 2px 8px;font-size:14px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:8px}
+.item{display:block;width:100%;text-align:left;padding:15px 40px 15px 16px;margin-bottom:10px;position:relative}
+.item:after,.chev:after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border-top:2px solid #A3B4C3;border-right:2px solid #A3B4C3;transform:translateY(-50%) rotate(45deg)}
+.item .t{display:block;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.42}
+.item .s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px;color:var(--body);margin-top:5px}
+.item .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
+.item .m .d{font-weight:700;color:var(--ink)}
+.empty{padding:30px 0;text-align:center;color:var(--muted)}
+
+/* 체크리스트 */
+.ckhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 2px 6px}
+.ckhead h2{margin:0;font-size:20px;font-weight:800;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:700;white-space:nowrap}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:0 0 0 1px var(--line)}
+.note{font-size:13px;color:var(--muted);margin:0 2px 14px}
+.ckbox{padding:6px 16px;margin-bottom:14px}
+.ckbox h3{margin:12px 0 4px;font-size:16px;color:var(--ink);font-weight:800}
+.ckbox h4{margin:14px 0 2px;font-size:14px;color:var(--navy);font-weight:800}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid #EEF2F6;cursor:pointer}
+.ckbox h3+.ck,.ckbox h4+.ck{border-top:0}
+.ck input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border:2px solid #A3B4C3;border-radius:6px;background:#fff;cursor:pointer;position:relative}
+.ck input:checked{background:var(--navy);border-color:var(--navy)}
+.ck input:checked:after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.ck .ct{font-size:15px;color:var(--ink);font-weight:600;line-height:1.5}
+.ck .ct small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:2px}
+.ck .ct .pre{color:var(--navy);font-weight:800;margin-right:6px}
+.ck input:checked + .ct{color:var(--muted);text-decoration:line-through;text-decoration-color:#A3B4C3}
+
+footer{padding:26px 0 10px;font-size:12.5px;color:var(--muted)}
+footer img{height:12px;width:auto;display:block;margin-bottom:10px;opacity:.75}
+
+/* 하단 탭 */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.bnav .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav);padding:0 6px}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:700;color:var(--faint)}
+.bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bnav button[aria-selected="true"]{color:var(--navy)}
+
+/* 상세 화면 */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet[hidden]{display:none}
+.sheet.in{animation:slin .18s ease-out}
+@keyframes slin{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+.sbar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.sbar .wrap{display:flex;align-items:center;gap:8px;height:54px}
+.back{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;color:var(--navy);padding:8px 6px 8px 0;white-space:nowrap}
+.back:before{content:"";width:9px;height:9px;border-left:2.5px solid var(--navy);border-bottom:2.5px solid var(--navy);transform:rotate(45deg);margin:0 4px}
+.sbar .bt{font-size:14px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail{padding:20px 0 40px}
+.detail .labels{display:flex;gap:6px;flex-wrap:wrap}
+.detail h2{margin:10px 0 14px;font-size:23px;line-height:1.38;color:var(--ink);font-weight:800;letter-spacing:-0.02em}
+.dates{margin:0 0 14px;overflow:hidden}
+.dates div{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;align-items:baseline}
+.dates div+div{border-top:1px solid #EEF2F6}
+.dates .dk{font-weight:800;color:var(--ink);font-size:15px;white-space:nowrap}
+.dates .dk .dd{margin-left:6px;vertical-align:1px}
+.dates .dv{font-size:14.5px;color:var(--body)}
+.lead{font-size:16.5px;line-height:1.72;color:var(--ink);margin:0 0 16px}
+.glance{background:var(--pale);border-radius:var(--r);padding:14px 16px;margin-bottom:16px}
+.glance h3{margin:0 0 6px;font-size:15px;font-weight:800;color:var(--navy)}
+.glance ul{list-style:none;margin:0;padding:0}
+.glance li{position:relative;padding:6px 0 6px 24px;font-size:15.5px;font-weight:600;color:var(--ink);line-height:1.55}
+.glance li:before{content:"";position:absolute;left:4px;top:13px;width:5px;height:10px;border:solid var(--sky);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px;font-size:14px;font-weight:700;color:var(--ink)}
+.steps span{background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:8px;padding:6px 10px}
+.steps i{font-style:normal;color:#A3B4C3}
+details.sec{margin-bottom:10px}
+details.sec summary{list-style:none;cursor:pointer;padding:15px 44px 15px 16px;font-size:16.5px;font-weight:800;color:var(--ink);position:relative}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary:after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid #7F97AB;border-bottom:2px solid #7F97AB;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
+details.sec[open] summary:after{transform:translateY(-30%) rotate(-135deg)}
+details.sec .bd{padding:0 16px 14px;border-top:1px solid #EEF2F6}
+details.sec.risk summary{color:var(--must)}
+.bd p{margin:12px 0 0;font-size:15.5px;line-height:1.75}
+.bd ul{margin:10px 0 0;padding-left:20px}
+.bd li{font-size:15.5px;line-height:1.7;margin:7px 0}
+.unknown{border:1px dashed #B9C8D5;border-radius:var(--r);padding:14px 16px;margin-top:16px;background:#FBFCFD}
+.unknown h3{margin:0 0 4px;font-size:14.5px;color:var(--muted);font-weight:800}
+.unknown ul{margin:6px 0 0;padding-left:18px}
+.unknown li{font-size:14px;color:var(--muted);margin:4px 0}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.pn button{flex:1;padding:11px 12px;text-align:left;min-width:0;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.pn button:last-child{text-align:right}
+.pn small{display:block;font-size:12.5px;color:var(--muted)}
+.pn span{display:block;font-size:14px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn button[disabled]{visibility:hidden}
+
+@media (hover:hover){ .item:hover,.tile:hover{box-shadow:0 0 0 1px #B8CCDD} .row:hover{background:#FAFCFD} }
+@media (min-width:600px){ .top{padding-top:18px} .top h1{font-size:28px} .cell{height:60px} }
+
+/* 인쇄: 체크리스트만 */
+@media print{
+  @page{size:A4;margin:14mm 14mm 16mm}
+  body{background:#fff;font-size:11pt;color:#000;padding:0}
+  .top,.bnav,footer,.sheet,.noprint,.view:not(#v-check){display:none!important}
+  #v-check{display:block!important}
+  main{padding:0} .wrap{max-width:none;padding:0}
+  .printhead{display:flex!important;justify-content:space-between;align-items:flex-end;margin:0 0 4mm;border-bottom:2px solid var(--navy);padding-bottom:2mm}
+  .printhead h1{margin:0;font-size:16pt;color:var(--navy)}
+  .printhead p{margin:1mm 0 0;font-size:9pt;color:#444}
+  .printhead img{height:4mm;width:auto}
+  .card{box-shadow:none;border:1px solid #bbb}
+  .ckbox{border-radius:6px;padding:2mm 4mm}
+  .ckbox + .ckbox{break-before:page}
+  .ckbox h3{font-size:12pt;margin:2mm 0 1mm}
+  .ckbox h4{font-size:10.5pt;margin:2.5mm 0 0}
+  .ck{padding:1.6mm 0;break-inside:avoid}
+  .ck input{width:4.2mm;height:4.2mm;flex-basis:4.2mm;border:1.2px solid #333;border-radius:1mm}
+  .ck input:checked{background:#fff}
+  .ck input:checked:after{border-color:#000;left:1.2mm;top:.2mm;width:1.4mm;height:2.6mm}
+  .ck input:checked + .ct{text-decoration:none;color:#000}
+  .ck .ct{font-size:10.5pt;color:#000}
+  .ck .ct small{font-size:9pt;color:#444}
+}
+.printhead{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><img src="data:image/png;base64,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" alt="BORYUNG"><span class="today" id="today"></span></div>
+    <h1>의원 정부사업 한눈에</h1>
+    <p class="sub">신고·평가·점검 일정을 달력과 할 일로 정리했습니다</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="view" id="v-home"></section>
+    <section class="view" id="v-cal" hidden></section>
+    <section class="view" id="v-all" hidden>
+      <div class="sec-h" style="margin-top:6px"><h2>전체 항목</h2><p id="allcount"></p></div>
+      <input class="search" id="q" type="search" placeholder="항목 검색 (예: 감염, 평가, 신고)" aria-label="항목 검색">
+      <div class="chips" id="chips"></div>
+      <div id="list"></div>
+    </section>
+    <section class="view" id="v-check" hidden></section>
+    <footer><img src="data:image/png;base64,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" alt="BORYUNG"><span id="foot"></span></footer>
+  </div>
+</main>
+
+<nav class="bnav" aria-label="메뉴">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-v="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.8l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-5.8H9.2v5.8H5A1.5 1.5 0 0 1 3.5 19z"/></svg>홈</button>
+    <button role="tab" data-v="cal" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.8h17M8 3v4M16 3v4M7.6 13.4h1.2M11.4 13.4h1.2M15.2 13.4h1.2M7.6 16.8h1.2M11.4 16.8h1.2"/></svg>달력</button>
+    <button role="tab" data-v="all" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.8" cy="6.5" r=".9"/><circle cx="4.8" cy="12" r=".9"/><circle cx="4.8" cy="17.5" r=".9"/></svg>전체 항목</button>
+    <button role="tab" data-v="check" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="m8 9 1.6 1.6L12.8 7.4M8 15.2l1.6 1.6 3.2-3.2M15.2 9.6h1.6M15.2 15.8h1.6"/></svg>체크리스트</button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dtitle" hidden>
+  <div class="sbar"><div class="wrap"><button class="back" id="back">목록</button><span class="bt" id="bt"></span></div></div>
+  <div class="wrap"><article class="detail" id="detail"></article></div>
+</div>
+
+<script>
+// 원본 페이지(clinic-guide.kiopark.workers.dev, 기준일 2026-12-15)의 문구를 그대로 옮김
+// blocks: 문자열 = 문단, {ul:[...]} = 목록
+const ITEMS_1 = [
+{
+  id: "lab-contract-report", cat: "필수", title: "검체검사 위·수탁 계약 신고",
+  date: "2026-12-18", dateLabel: "12월 18일",
+  extraDates: [{date: "2026-12-31", label: "12월 31일", text: "이 날짜까지 신고하지 않으면 앞으로 건강보험 진료비를 받는 데 제한이 생길 수 있습니다."}],
+  nowText: "계약 신고기간이 끝나는 날입니다. 이 날짜가 지나도 신고 자체는 계속할 수 있습니다.",
+  summary: "혈액·소변 같은 검사를 외부 기관에 맡기는 의원은, 어느 기관과 언제부터 언제까지 계약했는지를 신고해야 합니다. 신고기간은 2026년 12월 18일까지이고, 2026년 12월 31일까지 신고하지 않으면 건강보험 진료비를 받는 데 제한이 생길 수 있습니다.",
+  glance: [
+    "검사를 외부에 맡기는 의원이 신고하는 항목입니다.",
+    "신고기간은 2026년 11월 23일부터 12월 18일까지입니다.",
+    "기간이 지나도 신고는 할 수 있지만, 2026년 12월 31일까지 하지 않으면 진료비 지급이 제한될 수 있습니다.",
+    "신고한 내용과 진료비 청구 내용이 다르면 청구가 심사되지 않을 수 있습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "검체검사는 혈액, 소변, 조직처럼 환자 몸에서 채취한 검체를 검사하는 일을 말합니다.",
+      "이 검사를 의원 안에서 직접 하지 않고 외부 검사기관에 맡기는 의원이 해당됩니다. 검사를 맡기는 의원을 위탁기관, 검사를 대신 해 주는 기관을 수탁기관이라고 합니다.",
+      "수탁기관이 다시 다른 기관에 검사를 맡기는 경우도 있습니다. 이것을 재위탁이라고 하며, 이때는 최종적으로 검사를 하는 재수탁기관의 정보까지 함께 신고해야 합니다.",
+      "신고는 검사를 맡긴 의원이 합니다. 수탁기관이 대신 신고해 주지는 않습니다."
+    ]},
+    {k: "when", t: "언제까지 해야 하나요?", b: [
+      "신고기간은 2026년 11월 23일부터 12월 18일까지입니다.",
+      "신고기간이 지나도 신고는 계속할 수 있습니다. 다만 2026년 12월 31일까지 신고하지 않으면 앞으로 건강보험 진료비를 받는 데 제한이 생길 수 있다고 안내되어 있습니다.",
+      "계약 내용이 바뀌거나 계약이 끝나면 신고 내용도 그에 맞게 고쳐야 합니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      {ul: [
+        "검사를 맡긴 수탁기관이 어디인지, 계약 기간이 언제부터 언제까지인지 확인해 두세요.",
+        "수탁기관이 다른 기관에 다시 검사를 맡기고 있는지, 맡기고 있다면 최종 검사기관이 어디인지 수탁기관에 먼저 물어보세요. 수탁기관은 재위탁 사실을 의원에 미리 알려야 합니다.",
+        "확인한 계약 내용을 정해진 신고 화면에 입력해 제출하세요.",
+        "계약 종료일이 아직 정해지지 않았다면 종료일을 정해지지 않은 것으로 신고해 두고, 날짜가 확정되면 그때 고치면 됩니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "이 신고로 따로 받는 돈은 없습니다. 의무를 이행하는 것이 목적입니다.",
+      "다만 신고를 해 두면 진료비 지급이 제한되는 일을 피할 수 있고, 청구 내용과 신고 내용이 맞아 청구가 막히는 일도 예방할 수 있습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "2026년 12월 31일까지 신고하지 않으면 앞으로 건강보험 진료비를 받는 데 제한이 생길 수 있습니다.",
+      "신고한 내용과 진료비 청구에 적힌 내용이 서로 다르면 청구가 심사되지 않을 수 있습니다. 예를 들어 청구에 적힌 최종 검사기관이 신고 내용에 없거나, 검사를 의뢰한 날짜가 신고한 계약 기간 밖에 있으면 문제가 됩니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "수탁기관과 재수탁기관은 진단검사, 병리, 핵의학 분야 인증 중 하나 이상을 가지고 있어야 신고를 마칠 수 있습니다. 인증이 없는 기관은 신고를 끝까지 제출할 수 없으니, 계약한 기관의 인증 여부를 먼저 확인하세요.",
+      "재위탁 계약 기간은 의원과 수탁기관의 계약 기간 안에 들어 있어야 합니다.",
+      "신고 내용에 잘못된 부분이 있으면 바로 고치는 것이 좋습니다. 신고 내용은 진료비 심사에도 연결되기 때문입니다."
+    ]}
+  ],
+  unknown: [
+    "신고의 법적 근거 조항이 자료에 없습니다.",
+    "2026년 12월 31일까지 신고하지 않았을 때 진료비 지급 제한이 어느 범위까지 적용되는지 자료에 없습니다."
+  ]
+},
+{
+  id: "narcotics-dur", cat: "필수", title: "마약류 의약품 DUR 확인 의무화",
+  date: "2026-12-24", dateLabel: "12월 24일",
+  nowText: "마약류 의약품 DUR 확인이 의무로 바뀌는 날입니다. 이날부터 처방하거나 조제할 때마다 점검을 마쳐야 합니다.",
+  summary: "2026년 12월 24일부터 펜타닐, 프로포폴, 졸피뎀 같은 마약류 의약품을 처방하거나 조제할 때는 매번 DUR 점검을 마쳐야 합니다. 확인하지 않으면 100만 원 이하의 과태료가 부과될 수 있습니다.",
+  glance: [
+    "DUR은 처방이 안전한지 미리 점검해 주는 의약품안전사용서비스입니다.",
+    "2026년 12월 24일부터 마약류 의약품은 처방·조제할 때마다 점검이 의무입니다.",
+    "먹는 약, 주사, 패치 등 모든 형태와 급여·비급여 모두 해당됩니다.",
+    "확인하지 않으면 100만 원 이하의 과태료가 부과될 수 있습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "펜타닐, 프로포폴, 졸피뎀처럼 마약이나 향정신성의약품에 해당하는 약을 처방하거나 조제하는 모든 의료기관이 해당됩니다.",
+      "먹는 약, 주사, 피부에 붙이는 패치 등 약의 형태를 가리지 않습니다.",
+      "입원 환자와 외래 환자, 의원 안에서 주는 약과 원외처방, 건강보험이 적용되는 약과 적용되지 않는 약 모두 해당됩니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2026년 12월 24일부터 시행됩니다.",
+      "그전에는 DUR 점검이 의원의 선택이었지만, 이날부터는 의무로 바뀝니다. 처방하거나 조제할 때마다 매번 확인해야 합니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "DUR은 의약품안전사용서비스의 줄임말로, 같은 성분의 약이 중복되지는 않는지처럼 처방의 안전성을 미리 점검해 주는 서비스입니다.",
+      {ul: [
+        "처방할 때 점검 대상 약이 있는지 확인하세요.",
+        "점검이 필요하다고 나오면 그 이유를 확인하고, 처방을 고치거나 고치지 않는 이유를 입력하세요.",
+        "마지막으로 점검 결과를 전송까지 마쳐야 확인이 끝난 것으로 봅니다.",
+        "의원에서 쓰는 전자의무기록 프로그램에 DUR 알림이 연결되어 있는지 미리 확인해 두세요. 연결되어 있지 않다면 DUR 프로그램을 따로 설치해 실행해야 합니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "직접적인 이득은 없습니다. 의무를 이행하는 것이 목적입니다.",
+      "점검을 마쳐 두면 과태료를 피할 수 있고, 같은 성분의 약이 겹쳐 처방되는 일도 미리 막을 수 있습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "DUR 확인을 하지 않으면 100만 원 이하의 과태료가 부과될 수 있습니다.",
+      "다만 응급상황이거나 전산 시스템이나 통신에 장애가 생겨 어쩔 수 없었던 경우에는 과태료가 면제될 수 있습니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "2026년 12월 24일이 되기 전에, 처방 화면에서 DUR 점검이 실제로 뜨는지 한 번 확인해 보세요.",
+      "처방하는 의사뿐 아니라 조제를 담당하는 직원도 점검을 마치는 방법을 알아 두는 것이 좋습니다."
+    ]}
+  ],
+  unknown: [
+    "과태료가 확인하지 않은 건마다 부과되는지, 누적해서 부과되는지 자료에 없습니다.",
+    "응급상황이나 시스템 장애로 확인하지 못했을 때 면제를 인정받는 방법이 자료에 없습니다."
+  ]
+},
+{
+  id: "telemedicine", cat: "필수", title: "비대면 진료 본사업 전환",
+  date: "2026-12-24", dateLabel: "12월 24일",
+  nowText: "비대면 진료가 시범사업에서 정식 제도로 바뀌어 시행되는 날입니다.",
+  summary: "2026년 12월 24일부터 비대면 진료가 시범사업에서 정식 제도로 바뀝니다. 비대면 진료를 하는 의원은 진료할 수 있는 환자, 처방할 수 있는 약, 화상진료가 필요한 경우와 반기 보고 규칙을 지켜야 합니다.",
+  glance: [
+    "2026년 12월 24일부터 비대면 진료가 정식 제도로 시행됩니다.",
+    "의원에서는 최근 6개월 안에 같은 증상으로 대면진료를 받은 환자가 기본 대상입니다.",
+    "처음 보는 환자는 처방 기간과 처방할 수 있는 약에 제한이 더 많습니다.",
+    "13세 미만 환자와 피부·눈·귀·코·목·외상·정신질환은 전화가 아니라 화상으로 진료해야 합니다.",
+    "비급여 진료 내용과 진료 건수는 반기마다 보고해야 합니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "비대면 진료를 실시하는 의원급 의료기관이 해당됩니다.",
+      "비대면 진료를 하지 않는 의원까지 진료하라고 강제하는 내용은 자료에서 확인되지 않았습니다.",
+      "의원에서 비대면으로 진료할 수 있는 환자는 원칙적으로 최근 6개월 안에 같은 증상으로 이 의원에서 직접 대면진료를 받은 환자입니다.",
+      "처음 보는 환자라도 환자의 주민등록상 주소지가 의원과 같은 시·군·구에 있거나, 희귀질환이나 제1형 당뇨병처럼 먼 곳에서도 진료가 필요한 경우에는 비대면 진료가 가능합니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2026년 12월 24일부터 정식 제도로 시행됩니다.",
+      "비급여 진료 내용과 비대면 진료 건수는 반기마다 한 번씩 보고해야 합니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      {ul: [
+        "진료 전에 이 환자가 비대면 진료 대상인지 먼저 확인하세요.",
+        "처방 기간을 확인하세요. 평소 다니던 환자는 제한이 없지만, 처음 보는 환자는 7일 이내로만 처방할 수 있습니다. 진료와 처방 기록이 확인되고 의사가 필요하다고 판단하면 한 번에 한해 30일 이내까지 가능합니다.",
+        "처방할 수 없는 약이 있는지 확인하세요. 마약과 향정신성의약품, 오·남용 우려가 있는 약, 비만치료제는 비대면 진료로 처방할 수 없습니다. 처음 보는 환자에게는 이소트레티노인 먹는 약과 트라마돌 먹는 약도 처방할 수 없습니다.",
+        "화상진료가 필요한 경우인지 확인하세요. 13세 미만 환자와 피부, 눈, 귀, 코, 목, 외상, 정신질환은 전화로 진료할 수 없고 화상으로 진료해야 합니다.",
+        "비대면 진료 건수가 너무 많아지지 않도록 관리하세요. 의원 전체 진료 건수의 반기 기준 30% 이내, 의사 한 명당 반기 월평균 500건 이내로 제한됩니다.",
+        "반기마다 비급여 진료 내용과 진료 건수를 보고하세요."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "비대면 진료에도 초진과 재진 진찰료를 받을 수 있게 됩니다.",
+      "야간, 공휴일, 토요일, 소아 진료에 붙는 가산도 적용되며, 가산이 겹쳐 붙는 것도 가능합니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "화상으로 진료해야 하는 환자를 전화로 진료하면 시정명령을 받을 수 있습니다. 시정명령은 잘못된 운영을 바로잡으라고 행정기관이 내리는 명령입니다.",
+      "비급여 진료 내용을 보고하지 않거나 사실과 다르게 보고하면 과태료가 부과될 수 있습니다.",
+      "비대면 진료 건수 비율이 기준을 넘으면 시정명령을 받을 수 있습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "마약과 향정신성의약품 처방 금지에는 예외가 있습니다. 이전에 대면진료로 처방받은 약과 같은 성분이고, 희귀질환 치료나 호스피스 환자의 통증 조절이 목적이거나, 약을 끊으면 생명과 건강에 큰 위험이 생기는 경우에는 처방할 수 있습니다.",
+      "약을 환자에게 배송할 수 있는 대상은 정해져 있습니다. 희귀질환 환자, 제1·2급 감염병 환자, 등록 장애인, 장기요양급여 수급자, 섬이나 벽지에 사는 환자가 해당됩니다."
+    ]}
+  ],
+  unknown: [
+    "비대면 초진·재진 진찰료 금액이 자료에 없습니다.",
+    "비급여 보고와 진료 건수 보고를 어디에, 반기 마감일이 언제인지 자료에 없습니다.",
+    "비급여 보고 과태료 금액의 단위와 부과 차수 기준이 자료에서 분명하지 않습니다.",
+    "비대면 진료를 시작할 때 별도 신고가 필요한지 자료에 없습니다."
+  ]
+},
+{
+  id: "infection-survey", cat: "필수", title: "의원급 감염관리 실태조사 2주기",
+  date: "2027-01-31", dateLabel: "2027년 1월 31일",
+  nowText: "감염관리 실태조사 응답이 마감되는 날입니다. 2025년 실적을 기준으로 답합니다.",
+  summary: "전국 의원급 의료기관을 대상으로 감염관리 실태를 묻는 온라인 조사가 2027년 1월 31일까지 진행됩니다. 과태료는 없고, 답변 내용은 행정처분 같은 불이익 조치에 쓰이지 않는다고 명시되어 있습니다.",
+  glance: [
+    "의원, 치과의원, 한의원 등 전체 의원급 의료기관이 대상입니다.",
+    "조사 기간은 2026년 10월 26일부터 2027년 1월 31일까지입니다.",
+    "2025년 한 해 동안의 감염관리 실적을 묻는 조사입니다.",
+    "과태료는 없으며, 답변 내용은 불이익 조치에 쓰이지 않습니다.",
+    "입원실, 수술실, 인공신장실, 내시경실 문항은 그 시설이 있는 의원만 답합니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "의원, 치과의원, 한의원 등 전체 의원급 의료기관이 대상입니다.",
+      "다만 지역마다 조사를 시행하는지가 다를 수 있습니다. 우리 지역이 대상인지는 보건소에서 온 공문을 확인해 보세요.",
+      "입원실, 수술실, 인공신장실, 내시경실에 관한 문항은 그 시설을 운영하는 의원만 답하면 됩니다."
+    ]},
+    {k: "when", t: "언제까지 해야 하나요?", b: [
+      "조사 기간은 2026년 10월 26일부터 2027년 1월 31일까지입니다.",
+      "문항은 2025년 한 해 동안 의원에서 실제로 한 감염관리 활동을 기준으로 답합니다. 조직과 인력에 관한 내용은 2025년 12월 31일 기준입니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "이 조사는 의원의 감염관리 현황을 파악해 앞으로의 지원 정책을 세우는 데 쓰이는 조사입니다. 감염병예방법에 근거를 두고 3년마다 실시됩니다.",
+      {ul: [
+        "온라인 설문에 접속해 의원의 감염관리 현황을 항목별로 입력하고 제출하세요. 입력하다가 중간에 저장해 두고 나중에 이어서 작성할 수도 있습니다.",
+        "손위생, 개인보호구, 주사실무, 소독과 멸균, 환경관리, 감염관리 교육처럼 평소 감염관리 활동을 묻는 문항에 답하게 됩니다.",
+        "마지막 부분의 자가평가 문항은 대표 원장님이 직접 답해야 합니다.",
+        "제출한 뒤에도 제출을 취소하면 내용을 고칠 수 있습니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "직접적인 이득은 없습니다. 의원에 따로 지급되는 돈은 없습니다.",
+      "답변 내용은 의원을 알아볼 수 없도록 처리한 뒤 집계되며, 감염관리 지원 정책을 세우는 기초자료로 활용됩니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "응답하지 않아도 과태료는 없습니다.",
+      "다만 자료에는 응답하지 않으면 행정적인 위험이 생길 수 있다고 되어 있습니다. 구체적으로 어떤 일이 생기는지는 자료에 적혀 있지 않습니다.",
+      "답변한 내용은 행정처분이나 현지조사 같은 불이익 조치에 사용되지 않는다고 명시되어 있습니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "2025년에 작성한 감염관리 교육 기록, 손위생 점검 기록, 멸균 기록처럼 평소 보관해 둔 자료를 미리 찾아 두면 답하기 쉽습니다.",
+      "의원 직원 수, 진료과목, 월평균 내원 환자 수 같은 기본 정보도 미리 확인해 두세요."
+    ]}
+  ],
+  unknown: [
+    "지역마다 조사 시행 여부가 다를 수 있어, 우리 지역이 대상인지 보건소 공문 확인이 필요합니다.",
+    "응답하지 않았을 때 생길 수 있다는 행정적인 위험이 구체적으로 무엇인지 자료에 없습니다.",
+    "치과의원과 한의원용 문항 해설 자료는 보유 자료에 없습니다."
+  ]
+},
+{
+  id: "lab-fee-reform", monthOnly: true, cat: "제도변경", title: "검체검사 위·수탁 제도·수가 개편",
+  date: "2027-01-01", dateLabel: "2027년 1월",
+  nowText: "검체검사 위·수탁 개편이 시행되는 시점입니다. 배분율이 바뀌고 의원과 수탁기관이 각자 몫을 따로 지급받습니다.",
+  summary: "2027년 1월부터 외부에 맡긴 검체검사의 수익 배분 방식이 크게 바뀝니다. 진단검사와 핵의학 검사는 의원 몫이 지금 60%에서 25~35%로 줄고, 검사료의 10%였던 위탁검사관리료도 없어집니다.",
+  glance: [
+    "2027년 1월부터 위탁검사 수익 배분율이 크게 낮아집니다.",
+    "진단검사·핵의학은 의원 몫이 60%에서 25~35%로, 병리는 25%에서 10~15%로 줄어듭니다.",
+    "검사료의 10%였던 위탁검사관리료가 없어집니다.",
+    "앞으로는 의원과 수탁기관이 각자 몫을 따로 지급받습니다.",
+    "검사 질을 높이는 요건을 채우면 조건부 보상을 추가로 받을 수 있습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "검체검사를 외부 기관에 맡기는 의원과, 검사를 대신 해 주는 수탁기관이 해당됩니다.",
+      "검체검사는 혈액, 소변, 조직처럼 환자 몸에서 채취한 검체를 검사하는 일을 말합니다.",
+      "CT와 MRI 검사 수가도 함께 단계적으로 조정될 예정입니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2027년 1월부터 개편이 시행됩니다.",
+      "2028년 하반기에는 비용을 다시 분석한 뒤 추가 조정이 있을 예정입니다. 조건부 보상은 2년 동안만 한시적으로 운영하고 그 뒤 다시 평가합니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "이 항목은 의원이 따로 신청하는 제도가 아닙니다. 제도가 바뀌어 검사 수익에 영향을 주는 항목입니다.",
+      {ul: [
+        "수탁기관과 맺은 계약 조건을 다시 확인하세요. 배분율이 바뀌므로 계약 내용을 다시 협의할 필요가 있습니다.",
+        "검사 질을 높이는 요건이 무엇인지, 조건부 보상을 받으려면 무엇을 갖춰야 하는지 확인하세요.",
+        "별도 항목인 검체검사 위·수탁 계약 신고와 함께 계약 정보를 정리해 두세요."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "대부분의 의원에는 직접적인 이득이 없습니다. 검사 수익이 줄어드는 방향의 개편입니다.",
+      "다만 검사 질을 높이는 요건을 채우면 조건부 보상을 추가로 받을 수 있습니다. 보상 금액은 기관마다 다르게 정해집니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "따로 받는 제재는 없습니다.",
+      "대신 검사를 외부에 맡기는 의원의 검사 수익이 줄어듭니다. 진단검사와 핵의학 검사는 의원 몫이 지금 60%에서 25~35%로, 병리 검사는 25%에서 10~15%로 낮아집니다.",
+      "검사료의 10%를 추가로 받던 위탁검사관리료도 없어집니다.",
+      "검사 수가 자체도 내려갑니다. 예를 들어 의원급 혈액검사는 1,220원에서 970원으로 약 20% 인하되는 것으로 제시되어 있습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "지금까지는 검사료가 의원에 한꺼번에 지급된 뒤 수탁기관과 정산하는 방식이었지만, 앞으로는 의원과 수탁기관이 각자 몫을 따로 지급받습니다.",
+      "개편 뒤 의원에 실제로 남는 금액이 얼마인지, 계약을 다시 맺기 전에 수탁기관과 숫자로 확인해 두는 것이 좋습니다."
+    ]}
+  ],
+  unknown: [
+    "1단계 수가 조정의 시행 연도가 자료마다 다르게 적혀 있어 확인이 필요합니다.",
+    "검사 질을 높이는 요건과 조건부 보상의 기준이 자료에 없습니다.",
+    "기관마다 배분율이 어떻게 정해지는지 자료에 없습니다."
+  ]
+},
+{
+  id: "drug-eval", cat: "필수", title: "약 처방 적정성 평가와 가감지급 (2027년)",
+  date: "2027-01-01", dateLabel: "2027년 1월 1일",
+  nowText: "평가 대상 기간이 시작됩니다. 2027년 1월부터 12월까지 심사 결정된 처방이 평가에 들어갑니다.",
+  summary: "2027년 1월부터 12월까지의 처방이 자동으로 평가됩니다. 항생제와 주사제를 적게, 꼭 필요한 만큼만 처방하면 외래관리료를 최대 5% 더 받고, 처방률이 아주 높으면 최대 5% 깎입니다.",
+  glance: [
+    "따로 신청하거나 서류를 낼 필요가 없습니다. 평소 청구한 자료로 자동 평가합니다.",
+    "주로 보는 것은 감기 등 상기도·하기도 감염의 항생제 처방률, 주사제 처방률, 한 번에 처방하는 약의 가짓수입니다.",
+    "결과는 1등급부터 5등급까지 매겨져 공개되고, 의원에는 외래관리료를 더 주거나 깎는 방식으로 반영됩니다.",
+    "결과 통보와 가감지급은 2028년 하반기로 예정돼 있습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "적정성 평가는 병원이든 의원이든 모든 의료기관이 대상입니다. 외래에서 처방하고 투여한 약의 청구 자료를 모아 기관별로 처방 경향을 비교합니다.",
+      "돈이 더해지거나 깎이는 가감지급은 전체 의과 의원이 대상입니다. 치과나 한의원은 가감지급 대상이 아닙니다.",
+      "암이나 장기이식처럼 중증·난치성 질환이 함께 있는 진료 건은 평가에서 빠집니다. 검사나 처치를 위해 놓는 주사, 인슐린처럼 꼭 필요한 주사제도 주사제 처방률에서 빠집니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2027년 1월 1일부터 시작해 2027년 12월까지, 한 해 동안의 처방이 평가 대상입니다. 예전에는 반년 단위였지만 이제는 1년 단위로 평가합니다.",
+      "그래서 내년 1월 첫 처방부터 이미 평가에 들어갑니다. 연말에 몰아서 고칠 수 있는 평가가 아닙니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "따로 신청할 일도, 낼 서류도 없습니다. 평소 진료하고 청구한 내용이 그대로 평가 자료가 됩니다.",
+      "평가에서 공개되는 지표는 다섯 가지입니다.",
+      {ul: [
+        "급성 상기도감염, 즉 감기와 인후염 같은 병에서 항생제를 얼마나 처방했는지 봅니다. 처방률이 20% 이하이면 1등급입니다.",
+        "급성 하기도감염, 즉 기관지염 같은 병에서 항생제를 얼마나 처방했는지 봅니다. 처방률이 30% 이하이면 1등급입니다.",
+        "주사제를 얼마나 처방했는지 봅니다. 처방률이 2% 이하이면 1등급입니다.",
+        "처방 한 건에 약을 몇 가지나 넣는지, 그리고 6가지 이상 넣은 처방이 얼마나 되는지 봅니다."
+      ]},
+      "공개되지 않는 모니터링 지표도 있습니다. 소화기관용약 처방률, 어르신에게 주의가 필요한 약의 처방률, 항생제 사용량 같은 것들입니다. 2027년부터는 만 15세 미만 아이의 급성 중이염 항생제 사용량도 새로 살펴봅니다.",
+      "평가 중간중간 의원의 처방률이 어느 정도인지 알려 주는 모니터링 정보가 제공됩니다. 그 정보를 보고 처방 습관을 조금씩 조정하시면 됩니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "항생제 처방이 우수하면 외래관리료를 5% 더 받습니다. 상기도감염 항생제 처방률이 20% 이하이거나 하기도감염 처방률이 30% 이하이면서, 함께 보는 외래 PCI 기준도 충족해야 합니다.",
+      "우수 기준에는 못 미쳐도 전년보다 항생제 처방률이 좋아지면 외래관리료를 1%에서 3%까지 더 받습니다.",
+      "주사제 처방률이 2% 이하로 우수하거나, 6가지 이상 처방 비율이 상위권이면 외래관리료를 1% 더 받습니다. 전년보다 뚜렷이 좋아진 경우에도 0.5%를 더 받습니다.",
+      "우수해서 받는 금액과 개선돼서 받는 금액 중 더 큰 쪽이 적용됩니다. 가산은 2028년 하반기에 한꺼번에 지급될 예정입니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "처방률이 아주 높으면 외래관리료가 깎입니다. 상기도감염 항생제 처방률이 70% 이상이거나 하기도감염 처방률이 80% 이상이면서 외래 PCI 기준에도 해당하면, 외래관리료의 5%가 감산됩니다.",
+      "주사제 처방률이 40% 이상이거나, 6가지 이상 처방 비율이 가장 낮은 등급이면서 40% 이상이면 외래관리료의 1%가 감산됩니다. 이 경우에도 외래 PCI 기준을 함께 봅니다.",
+      "벌금이나 과태료가 있는 평가는 아닙니다. 다만 1등급부터 5등급까지의 등급이 공개되기 때문에, 환자가 병원을 고를 때 참고하는 정보가 됩니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "청구 건수가 아주 적은 의원은 가감지급에서 빠질 수 있습니다. 항생제와 주사제는 명세서 건수가 100건 미만이면, 6가지 이상 처방 비율은 원외처방 건수가 30건 미만이면 가감 대상에서 제외됩니다.",
+      "더하거나 깎는 금액의 합계가 1만원 미만이면 실제로 지급하거나 감산하지 않습니다.",
+      "업무정지나 과징금 처분을 받은 경우 등에는 가산을 받지 못할 수 있습니다."
+    ]}
+  ],
+  unknown: [
+    "외래 PCI가 정확히 무엇을 어떻게 계산한 지표인지 자료에 설명이 없습니다.",
+    "개선 가산율이 자료 한곳에는 1~5%로, 다른 곳에는 1~3%로 적혀 있어 서로 다릅니다.",
+    "6가지 이상 처방 비율의 '9등급' 표기가 어떤 등급 체계를 뜻하는지 확인이 필요합니다.",
+    "2028년 하반기 결과 통보와 지급의 정확한 날짜는 아직 정해지지 않았습니다."
+  ]
+}
+];
+
+const ITEMS_2 = [
+{
+  id: "tb-eval", cat: "필수", title: "결핵 진료 적정성 평가 (2027년)",
+  date: "2027-01-01", dateLabel: "2027년 1월 1일",
+  nowText: "평가 대상 기간이 시작됩니다. 2027년 1월부터 6월까지의 결핵 진료가 평가에 들어갑니다.",
+  summary: "2027년 1월부터 6월까지의 결핵 진료가 평가 대상입니다. 결과는 2028년 4분기에 공개될 예정이며, 지금 자료에는 인센티브나 불이익 내용이 없습니다.",
+  glance: [
+    "대상 기간은 2027년 1월부터 6월까지, 반년입니다. 내년 1월부터 바로 시작됩니다.",
+    "결핵 진료를 하는 의원이 해당될 것으로 보이지만, 정확한 대상 기준은 아직 자료에 없습니다.",
+    "결과는 2028년 4분기에 공개될 예정입니다. 일정은 바뀔 수 있습니다.",
+    "지금 가진 자료에는 돈을 더 주는 인센티브도, 벌금 같은 불이익도 적혀 있지 않습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "결핵 환자를 진료하는 의원이 대상이 될 것으로 보입니다. 다만 어떤 의원까지 포함되는지, 환자 수 같은 기준이 있는지는 지금 자료에 나와 있지 않습니다.",
+      "적정성 평가는 따로 신청해서 받는 평가가 아니라, 대상 기간 동안의 진료 실적 자체가 평가 자료가 되는 방식입니다. 결핵 진료를 하고 계시다면 내년 1월부터의 진료가 그대로 평가에 들어간다고 보시면 됩니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2027년 1월 1일부터 6월 30일까지, 반년 동안의 진료가 대상입니다. 다른 만성질환 평가보다 대상 기간이 짧고 시작도 가장 빠릅니다.",
+      "결과 공개는 2028년 4분기로 예정돼 있습니다. 평가가 끝난 뒤에도 한참 지나서 결과가 나옵니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "지금 단계에서 따로 신청하거나 낼 서류는 없습니다. 어떤 지표를 어떻게 평가하는지 담은 세부 시행계획이 아직 자료에 없어서, 구체적으로 무엇을 챙겨야 하는지는 아직 알 수 없습니다.",
+      "세부 시행계획이 나오면 평가 지표를 확인하고, 그 지표에 맞는 진료와 기록이 빠지지 않도록 챙기시는 것이 필요합니다. 그전까지는 결핵 진료 기록을 평소대로 정확히 남겨 두시는 것이 준비의 전부입니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "솔직히 말씀드리면, 지금 자료에는 이 평가로 돈을 더 받는다는 내용이 없습니다. 인센티브가 있는지는 세부 시행계획이 나와야 알 수 있습니다.",
+      "확인되는 것은 결과가 공개된다는 점뿐입니다. 좋은 결과가 나오면 환자가 병원을 고를 때 참고하는 정보가 될 수 있습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "지금 자료에는 벌금이나 지급 제한 같은 불이익이 적혀 있지 않습니다. 다만 결과가 공개될 예정이므로, 결과가 좋지 않으면 그대로 알려지게 됩니다.",
+      "불이익이 정말 없는 것인지, 아직 정해지지 않은 것인지는 세부 시행계획을 봐야 확인할 수 있습니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "대상 기간이 내년 1월부터 바로 시작되므로, 세부 시행계획이 나오기 전이라도 결핵 진료 기록이 빠짐없이 남도록 챙겨 두시는 편이 좋습니다.",
+      "세부 시행계획이 공개되면 대상 의원 기준과 평가 지표를 먼저 확인해 주세요."
+    ]}
+  ],
+  unknown: [
+    "어떤 의원이 평가 대상인지 정확한 기준이 자료에 없습니다.",
+    "어떤 지표로 평가하는지 세부 내용이 자료에 없습니다.",
+    "인센티브나 불이익이 있는지 자료에 없습니다.",
+    "2028년 4분기 결과 공개의 정확한 날짜는 정해지지 않았고, 일정이 바뀔 수 있다고 적혀 있습니다."
+  ]
+},
+{
+  id: "asthma-copd-eval", cat: "필수", title: "천식·만성폐쇄성폐질환 진료 적정성 평가 (2027년)",
+  date: "2027-02-01", dateLabel: "2027년 2월 1일",
+  nowText: "평가 대상 기간이 시작됩니다. 2027년 2월부터 2028년 1월까지의 천식과 만성폐쇄성폐질환 진료가 평가에 들어갑니다.",
+  summary: "2027년 2월부터 2028년 1월까지의 천식과 만성폐쇄성폐질환 진료가 평가 대상입니다. 결과는 2028년 4분기에 공개될 예정이며, 지금 자료에는 인센티브나 불이익 내용이 없습니다.",
+  glance: [
+    "대상 기간은 2027년 2월부터 2028년 1월까지, 1년입니다.",
+    "천식이나 만성폐쇄성폐질환 환자를 진료하는 의원이 해당될 것으로 보이지만, 정확한 대상 기준은 아직 자료에 없습니다.",
+    "결과는 2028년 4분기에 공개될 예정입니다. 일정은 바뀔 수 있습니다.",
+    "지금 가진 자료에는 돈을 더 주는 인센티브도, 벌금 같은 불이익도 적혀 있지 않습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "천식 환자와 만성폐쇄성폐질환 환자를 진료하는 의원이 대상이 될 것으로 보입니다. 만성폐쇄성폐질환은 숨쉬기가 점점 힘들어지는 만성 폐 질환으로, 흔히 COPD라고 부릅니다.",
+      "다만 어떤 의원까지 포함되는지, 환자 수 같은 기준이 있는지는 지금 자료에 나와 있지 않습니다. 적정성 평가는 따로 신청해서 받는 평가가 아니라, 대상 기간 동안의 진료 실적 자체가 평가 자료가 되는 방식입니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2027년 2월 1일부터 2028년 1월 31일까지, 1년 동안의 진료가 대상입니다. 결핵 평가보다 한 달 늦게 시작합니다.",
+      "결과 공개는 2028년 4분기로 예정돼 있습니다. 평가 대상 기간이 끝난 뒤에도 한참 지나서 결과가 나옵니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "지금 단계에서 따로 신청하거나 낼 서류는 없습니다. 어떤 지표를 어떻게 평가하는지 담은 세부 시행계획이 아직 자료에 없어서, 구체적으로 무엇을 챙겨야 하는지는 아직 알 수 없습니다.",
+      "세부 시행계획이 나오면 평가 지표를 확인하고, 그 지표에 맞는 진료와 기록이 빠지지 않도록 챙기시는 것이 필요합니다. 그전까지는 천식과 만성폐쇄성폐질환 진료 기록을 평소대로 정확히 남겨 두시는 것이 준비의 전부입니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "솔직히 말씀드리면, 지금 자료에는 이 평가로 돈을 더 받는다는 내용이 없습니다. 인센티브가 있는지는 세부 시행계획이 나와야 알 수 있습니다.",
+      "확인되는 것은 결과가 공개된다는 점뿐입니다. 좋은 결과가 나오면 환자가 병원을 고를 때 참고하는 정보가 될 수 있습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "지금 자료에는 벌금이나 지급 제한 같은 불이익이 적혀 있지 않습니다. 다만 결과가 공개될 예정이므로, 결과가 좋지 않으면 그대로 알려지게 됩니다.",
+      "불이익이 정말 없는 것인지, 아직 정해지지 않은 것인지는 세부 시행계획을 봐야 확인할 수 있습니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "대상 기간이 2027년 2월부터 시작되므로, 세부 시행계획이 나오기 전이라도 천식과 만성폐쇄성폐질환 진료 기록이 빠짐없이 남도록 챙겨 두시는 편이 좋습니다.",
+      "세부 시행계획이 공개되면 대상 의원 기준과 평가 지표를 먼저 확인해 주세요."
+    ]}
+  ],
+  unknown: [
+    "어떤 의원이 평가 대상인지 정확한 기준이 자료에 없습니다.",
+    "천식과 만성폐쇄성폐질환을 각각 따로 평가하는지, 어떤 지표로 평가하는지 세부 내용이 자료에 없습니다.",
+    "인센티브나 불이익이 있는지 자료에 없습니다.",
+    "2028년 4분기 결과 공개의 정확한 날짜는 정해지지 않았고, 일정이 바뀔 수 있다고 적혀 있습니다."
+  ]
+},
+{
+  id: "htn-dm-eval", cat: "필수", title: "고혈압·당뇨병 진료 적정성 평가와 인센티브 (2027년)",
+  date: "2027-03-01", dateLabel: "2027년 3월 1일", tentative: "예정안",
+  nowText: "평가 대상 기간이 시작될 예정입니다. 2027년 3월부터 2028년 2월까지의 진료가 평가에 들어갑니다.",
+  summary: "2027년 3월부터 2028년 2월까지의 고혈압·당뇨병 진료가 평가 대상입니다. 1등급이나 2등급을 받으면 인센티브를 받는데, 평균 고혈압 약 252만원, 당뇨병 약 137만원이고 최대 1,500만원까지 받을 수 있습니다.",
+  glance: [
+    "따로 신청하지 않아도 외래에서 고혈압·당뇨병 약을 처방한 의원이 자동으로 평가됩니다.",
+    "환자가 꾸준히 다니는지, 약 처방이 끊기지 않는지, 필요한 검사를 했는지를 주로 봅니다.",
+    "1등급이나 2등급이면 관리하는 환자 수에 따라 인센티브를 받습니다. 평균 고혈압 약 252만원, 당뇨병 약 137만원, 최대 1,500만원입니다.",
+    "아직 확정된 계획이 아니라 예정안입니다. 기간과 기준이 바뀔 수 있습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "외래에서 고혈압이나 당뇨병으로 진단하고, 혈압을 낮추는 약이나 혈당을 낮추는 약을 원외처방한 의원이 대상입니다.",
+      "환자 쪽 기준도 있습니다. 고혈압은 혈압약을 두 번 이상 처방받고 전체 처방 일수가 7일 이상인 환자가 들어갑니다. 당뇨병은 평가 기간 전 1년 동안 혈당약을 처방받은 환자 중 외래에 두 번 이상 온 환자가 들어갑니다.",
+      "따로 신청하는 평가는 아닙니다. 평소 진료하고 청구한 내용이 그대로 평가 자료가 됩니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "2027년 3월 1일부터 2028년 2월 29일까지, 1년 동안의 진료가 대상입니다. 다만 아직 예정안 단계라서 기간이 바뀔 수 있습니다.",
+      "결과 공개는 2028년 4분기로 예정돼 있습니다. 인센티브를 언제 지급하는지는 자료에 나와 있지 않습니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "따로 낼 서류는 없습니다. 대신 평소 진료에서 다음 세 가지를 챙기시는 것이 평가로 이어집니다.",
+      {ul: [
+        "환자가 꾸준히 다니고 약 처방이 끊기지 않게 하는 것입니다. 특히 처방이 이어지는 환자의 비율이 핵심 지표입니다. 환자가 약을 거르지 않도록 챙기는 일이 곧 평가 점수가 됩니다.",
+        "필요한 검사를 빠뜨리지 않는 것입니다. 고혈압은 혈액 검사와 소변 검사, 심전도 검사를 했는지 봅니다. 당뇨병은 당화혈색소 검사, 지질 검사, 당뇨로 인한 콩팥병 선별검사, 눈 안쪽을 보는 안저 검사를 했는지 봅니다.",
+        "검사는 다른 기관에서 했거나 건강보험공단 자료에 있는 경우도 포함해서 봅니다."
+      ]},
+      "지표는 모두 15개입니다. 이 중 혈압이 잘 조절되는지, 당화혈색소가 잘 조절되는지를 보는 결과 지표는 선택 지표입니다. 이 결과 지표는 따로 신청하면 별도 보상을 받는 제도가 따로 있습니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "고혈압이나 당뇨병 평가에서 1등급이나 2등급을 받으면 인센티브를 받습니다. 금액은 관리하는 환자 수가 많을수록 커지고, 2등급보다 1등급이 더 많이 받습니다.",
+      "고혈압과 당뇨병을 둘 다 잘 관리하면 두 질환의 금액을 합해서 받습니다. 한 환자가 두 질환을 함께 가진 경우도 따로 계산해 더해 줍니다.",
+      "실제로 받는 금액은 평균 고혈압 약 252만원, 당뇨병 약 137만원 정도이고, 가장 많이 받는 의원은 1,500만원까지 받습니다.",
+      "관리 환자가 적은 의원도 1등급이나 2등급이면 최소 10만원은 받습니다. 예를 들어 관리 환자가 100명을 넘는 1등급 의원은 질환 하나당 80만원에서 100만원 정도를 받습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "벌금이나 과태료 같은 제재는 없습니다. 등급이 낮으면 인센티브를 받지 못하는 것이 사실상 불이익입니다.",
+      "결과가 공개될 예정이므로, 등급이 낮으면 그 사실이 알려지게 됩니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "이 평가는 아직 예정안입니다. 평가 기간과 지표, 인센티브 기준이 확정안에서 달라질 수 있습니다.",
+      "환자가 꾸준히 오고 약이 끊기지 않게 하는 것이 핵심이므로, 평가 기간이 시작되기 전부터 내원하지 않는 환자를 챙겨 두시는 편이 좋습니다."
+    ]}
+  ],
+  unknown: [
+    "아직 예정안 단계라서 평가 기간과 지표, 인센티브 기준이 확정됐는지 확인이 필요합니다.",
+    "인센티브를 언제 지급하는지 자료에 없습니다.",
+    "지표 15개 중 일부 지표의 정확한 이름이 자료에서 흐릿하게 읽혀 확인이 필요합니다.",
+    "결과 공개 방식과 2028년 4분기 중 정확한 날짜는 정해지지 않았습니다."
+  ]
+},
+{
+  id: "result-indicator", cat: "권고", title: "고혈압·당뇨병 결과지표 자율참여제",
+  date: null, sortDate: "2027-01-01", dateLabel: "2027년 1분기 모집", tentative: "날짜 미정",
+  nowText: "2027년 1분기 중에 신청을 모집할 예정입니다. 정확한 시작일과 마감일은 아직 확정되지 않았습니다.",
+  summary: "혈압과 당화혈색소가 목표 수준으로 조절되는 환자가 많으면, 신청한 의원에 평균 약 130만원, 최대 340만원의 인센티브를 따로 주는 제도입니다. 신청은 매년 1분기에 받으므로, 2027년 1분기 모집을 놓치면 그해에는 참여할 수 없습니다.",
+  glance: [
+    "참여는 자율입니다. 신청하지 않아도 벌금이나 감점 같은 불이익은 없습니다.",
+    "조절되는 환자가 1명 이상이면 기본 5만원을 받고, 환자 수가 많을수록 금액이 늘어 최대 340만원까지 받을 수 있습니다.",
+    "신청한 뒤에는 진료할 때 혈압값과 당화혈색소 값을 정해진 코드로 기록해야 합니다.",
+    "2027년 정확한 신청 기간은 아직 확정되지 않아 별도 공지를 확인해야 합니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "고혈압이나 당뇨병 환자를 진료하는 의원이라면 참여를 신청할 수 있습니다.",
+      "여기서 말하는 결과지표는 환자의 혈압이나 당화혈색소가 목표 수준까지 조절되고 있는지를 보는 지표입니다. 고혈압은 혈압 조절률, 당뇨병은 당화혈색소 조절률을 봅니다.",
+      "참여는 의무가 아닙니다. 신청한 의원만 이 지표로 평가받고, 잘하면 별도 인센티브를 받습니다."
+    ]},
+    {k: "when", t: "언제까지 해야 하나요?", b: [
+      "신청은 매년 1분기, 즉 1월부터 3월 사이에 모집합니다.",
+      "2027년 신청의 정확한 기간은 아직 확정되지 않았고, 일정이 정해지면 별도로 공지될 예정입니다.",
+      "신청 기간을 놓치면 그해에는 참여할 수 없으므로, 연초에 공지를 챙겨 보시는 것이 중요합니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "인센티브는 기본 금액에 조절되는 환자 수에 따른 금액을 더해 지급합니다. 평균 지급액은 약 130만원이고, 가장 많이 받는 의원은 340만원까지 받습니다.",
+      {ul: [
+        "조절되는 환자가 1명 이상이고 30명 미만이면 기본 5만원을 받습니다.",
+        "조절되는 환자가 30명을 넘으면 환자 수 구간마다 금액이 더해집니다. 예를 들어 300명을 넘고 400명 이하이면 모두 110만원을 받습니다.",
+        "조절되는 환자가 1,000명을 넘으면 최대 금액인 340만원을 받습니다."
+      ]},
+      "이 돈은 고혈압·당뇨병 적정성 평가의 인센티브와 별도로 받는 추가 금액입니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "먼저 신청 기간에 참여 신청을 해야 합니다. 신청이 필요하다는 점만 먼저 기억해 두시면 됩니다.",
+      "신청한 뒤에는 진료할 때 환자의 수치를 정해진 코드와 함께 기록해야 합니다. 고혈압 환자는 혈압값을, 당뇨병 환자는 당화혈색소 값과 검사한 날짜를 기록합니다.",
+      "목표 수준은 고혈압이 140/90mmHg 이하이고, 당뇨병은 당화혈색소가 65세 미만은 7.0% 이하, 65세 이상은 7.5% 이하입니다.",
+      "인센티브는 신청만으로 주는 것이 아닙니다. 목표를 달성한 뒤 자료 제출까지 마쳐야 지급됩니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "신청하지 않아도 불이익은 없습니다. 벌금도 없고, 다른 평가에서 감점되는 일도 없습니다.",
+      "다만 최대 340만원까지 받을 수 있는 인센티브 기회는 그해에 사라집니다. 고혈압·당뇨병 환자가 많고 조절이 잘 되고 있는 의원이라면 신청하는 편이 유리합니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "수치를 기록하지 않으면 환자가 목표 수준으로 조절되고 있어도 인센티브 계산에 들어가지 않을 수 있습니다. 신청했다면 진료 기록에 수치를 빠짐없이 남기는 습관이 필요합니다.",
+      "2027년 정확한 신청 기간과 신청 방법은 아직 확정되지 않았습니다. 연초 공지를 확인해 주세요."
+    ]}
+  ],
+  unknown: [
+    "2027년 1분기 정확한 신청 시작일과 마감일",
+    "신청 방법과 신청을 받는 곳",
+    "인센티브 지급 시점",
+    "조절환자 수 구간별 지급표의 각주 내용"
+  ]
+}
+];
+
+const ITEMS_3 = [
+{
+  id: "student-checkup", monthOnly: true, cat: "권고", title: "학생건강검진 통합 운영 (2027년 3월 시작)",
+  date: "2027-03-01", dateLabel: "2027년 3월",
+  nowText: "학생건강검진이 국민건강보험공단 위탁으로 통합 운영되기 시작합니다.",
+  summary: "2027년 3월부터 초등학교 1·4학년, 중학교 1학년, 고등학교 1학년 학생의 건강검진이 국가건강검진 체계로 통합됩니다. 학생과 학부모가 검진받을 의원을 직접 고르게 되므로, 국가검진을 하는 의원에는 학생 검진 환자가 새로 들어올 기회가 생깁니다.",
+  glance: [
+    "2027년 3월부터 국민건강보험공단이 맡아 운영하는 방식으로 바뀝니다.",
+    "검진 대상은 초등학교 1·4학년, 중학교 1학년, 고등학교 1학년 학생입니다.",
+    "학생과 학부모가 검진기관을 선택하게 되어, 검진을 하는 의원에 수검자가 늘어날 수 있습니다.",
+    "참여하지 않아도 불이익은 없습니다. 다만 검진 수가 금액은 아직 확인되지 않았습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "국가건강검진을 실시하는 의원이라면 학생건강검진도 맡을 수 있는 대상이 됩니다.",
+      "검진을 받는 학생은 초등학교 1학년과 4학년, 중학교 1학년, 고등학교 1학년입니다.",
+      "지금까지는 교육부가 주관하고 학교가 중심이 되어 검진기관을 정했습니다. 2027년 3월부터는 국민건강보험공단이 맡아 운영하고, 국가건강검진 체계 안에서 함께 관리합니다."
+    ]},
+    {k: "when", t: "언제부터인가요?", b: [
+      "통합 운영은 2027년 3월부터 시작됩니다.",
+      "새 학년이 시작되는 시점에 맞춰 바뀌므로, 참여를 생각하신다면 그 전에 준비를 마쳐 두시는 것이 좋습니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "가장 큰 변화는 학생과 학부모가 검진받을 곳을 직접 고를 수 있게 된다는 점입니다. 지금까지는 학교가 정한 곳에서 받는 경우가 많았지만, 앞으로는 가까운 의원이나 평소 다니던 의원을 선택할 수 있습니다.",
+      "그래서 국가검진을 이미 하고 있는 의원이라면, 학생 검진 환자가 새로 들어와 검진 건수와 수익이 늘어날 기회가 생깁니다.",
+      "다만 학생 한 명당 검진 수가가 얼마인지는 아직 확인되지 않았습니다. 수익 규모를 가늠하려면 수가 확정 공지를 기다려야 합니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "학생검진을 맡으려면 별도의 지정이나 신청이 필요한지 아직 확인되지 않았습니다. 참여를 원하시면 이 부분부터 확인이 필요합니다.",
+      "검진 내용은 기존과 크게 다르지 않지만 몇 가지가 바뀝니다.",
+      {ul: [
+        "혈액검사를 받는 학생이 비만인 학생에서 과체중인 학생까지로 넓어집니다. 초등학교 4학년, 중학교 1학년, 고등학교 1학년이 대상입니다.",
+        "흉부 X선 촬영은 중학교 1학년과 고등학교 1학년 전원이 아니라, 문진에서 결핵이 의심되는 증상이 3개 이상 있어 고위험으로 판단되는 학생만 촬영합니다.",
+        "약물 오남용, 금연, 비만 등에 대한 교육과 상담 관리가 새로 생깁니다."
+      ]},
+      "키와 몸무게, 시력과 청력, 혈압, 소변검사 같은 기본 항목은 네 학년 모두에서 실시합니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "학생검진을 하지 않아도 불이익은 없습니다. 의무 사항이 아닙니다.",
+      "다만 한 가지는 알아 두실 필요가 있습니다. 앞으로 검진기관 평가에 학생검진 항목인 소변검사, 혈액검사, 흉부촬영이 연계될 수 있다고 예고되어 있습니다. 학생검진을 맡으면 그만큼 평가에서 챙겨야 할 항목이 늘어날 수 있습니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "학생검진을 맡을 계획이라면, 소변검사와 혈액검사, 흉부촬영을 할 수 있는 장비와 인력이 갖춰져 있는지 먼저 살펴보시는 것이 좋습니다.",
+      "과체중 학생까지 혈액검사가 넓어지므로 검사 건수가 지금보다 늘어날 수 있다는 점도 감안해 주세요."
+    ]}
+  ],
+  unknown: [
+    "학생검진을 맡기 위한 지정·신청이 필요한지, 필요하다면 그 방법",
+    "학생 한 명당 검진 수가 금액",
+    "검진 비용 청구와 결과 통보 방식",
+    "새로 생기는 교육·상담 관리를 실시하는 요건",
+    "검진기관 평가에 학생검진 항목이 연계되는 시점과 방식"
+  ]
+},
+{
+  id: "chronic-fee", cat: "권고", title: "만성질환관리료 확대와 수가 인상",
+  date: null, sortDate: "2027-01-02", dateLabel: "2027년 중", tentative: "시행일 미정",
+  nowText: "2027년에 시행될 정책으로 안내되었으나, 정확한 시행일은 아직 확인되지 않았습니다.",
+  summary: "만성질환 환자를 교육하고 상담할 때 받는 만성질환관리료가 2027년에 넓어지고 오릅니다. 적용되는 질환이 11개에서 13개로 늘고, 회당 2,320원인 수가가 20% 인상될 예정이며, 질환이 여러 개인 환자는 추가로 더 받을 수 있습니다.",
+  glance: [
+    "적용 질환이 11개에서 13개로 늘어납니다. 류마티스 질환과 만성호흡기 질환이 새로 들어갑니다.",
+    "회당 2,320원인 수가가 20% 인상될 예정입니다. 계산하면 회당 약 2,784원 수준이 됩니다.",
+    "질환이 2개인 환자는 30%, 3개 이상인 환자는 50%를 추가로 더 받는 가산이 생길 예정입니다.",
+    "의무가 아니므로 하지 않아도 불이익은 없습니다. 정확한 시행일은 아직 확인되지 않았습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "만성질환 환자에게 교육과 상담을 제공할 수 있는 체계를 갖춘 의원이 해당됩니다.",
+      "만성질환관리료는 만성질환 환자를 꾸준히 관리하면서 교육하고 상담할 때, 환자 한 명당 1년에 최대 12회까지 받을 수 있는 수가입니다. 지금은 회당 2,320원입니다.",
+      "교육·상담체계를 갖추려면 구체적으로 무엇이 필요한지는 아직 확인되지 않았습니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "첫째, 적용되는 질환이 늘어납니다. 지금은 고혈압, 당뇨병, 심장질환, 간질환, 만성신부전 등 11개 질환군에 적용되는데, 여기에 류마티스 질환과 만성호흡기 질환이 더해져 13개가 됩니다. 그만큼 수가를 받을 수 있는 환자가 늘어납니다.",
+      "둘째, 수가 자체가 20% 오를 예정입니다. 지금 회당 2,320원이므로, 인상되면 회당 약 2,784원 수준이 됩니다.",
+      "셋째, 질환이 여러 개인 환자에게는 추가 가산이 생깁니다. 적용 질환이 2개인 환자는 30%, 3개 이상인 환자는 50%를 더 받을 수 있을 예정입니다. 예를 들어 고혈압과 당뇨병을 함께 가진 환자를 상담하면 그만큼 더 받는 구조입니다.",
+      "환자 한 명당 1년에 12회까지 받을 수 있으므로, 꾸준히 다니는 만성질환 환자가 많은 의원일수록 늘어나는 금액이 커집니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "하지 않아도 불이익은 없습니다. 의무 사항이 아니고, 안 한다고 해서 다른 수가가 깎이는 일도 없습니다.",
+      "다만 교육·상담체계를 갖추지 않으면 이 수가를 받을 수 없으므로, 받을 수 있었던 금액을 놓치게 됩니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "이 수가를 받으려면 만성질환 교육·상담체계를 갖추어야 합니다. 구체적인 요건은 아직 확인되지 않았으니, 시행 공지가 나오면 요건부터 확인해 주세요.",
+      "류마티스 질환이나 만성호흡기 질환 환자를 진료하고 계신다면, 앞으로 이 환자들도 수가 대상에 들어간다는 점을 기억해 두시면 좋습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "이 내용은 2027년에 주목해야 할 정책으로 안내된 것으로, 정확한 시행일과 최종 확정 금액은 아직 확인되지 않았습니다.",
+      "20% 인상과 30%, 50% 가산도 예정으로 안내된 수치이므로, 실제 시행 공지에서 달라질 수 있습니다."
+    ]}
+  ],
+  unknown: [
+    "정확한 시행일",
+    "교육·상담체계를 갖추기 위한 구체적인 요건",
+    "인상 후 최종 수가와 가산 적용 방식의 확정 내용"
+  ]
+},
+{
+  id: "deep-disease", cat: "권고", title: "일차의료 심층질환 시범사업 신설",
+  date: null, sortDate: "2027-01-03", dateLabel: "2027년 중", tentative: "시행일 미정",
+  nowText: "2027년에 신설될 시범사업으로 안내되었으나, 정확한 시행일은 아직 확인되지 않았습니다.",
+  summary: "2027년에 새로 생기는 시범사업으로, 대상 환자를 10분 이상 충분히 진료하면 초진진찰료를 2배로 받을 수 있습니다. 내과와 가정의학과, 산부인과 의원이 대상입니다.",
+  glance: [
+    "10분 이상 진료하면 초진진찰료를 2배로 산정할 수 있습니다.",
+    "내과·가정의학과는 만성질환이 2개 이상인 환자를 1년에 6회까지, 산부인과는 산과·부인과 환자를 1년에 4회까지 적용할 수 있습니다.",
+    "시범사업이라 참여하지 않아도 불이익은 없습니다.",
+    "정확한 시행일과 참여 신청이 필요한지는 아직 확인되지 않았습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "내과, 가정의학과, 산부인과 의원이 대상입니다.",
+      "내과와 가정의학과는 만성질환관리료가 적용되는 13개 질환군 가운데 2개 이상의 질환을 함께 가진 환자가 대상입니다. 예를 들어 고혈압과 당뇨병을 함께 가진 환자가 여기에 들어갑니다. 환자 한 명당 1년에 6회까지 적용할 수 있습니다.",
+      "산부인과는 산과 환자와 부인과 환자가 대상이며, 환자 한 명당 1년에 4회까지 적용할 수 있습니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "대상 환자를 10분 이상 진료하면 초진진찰료를 평소의 2배로 받을 수 있습니다.",
+      "질환이 여러 개라 설명하고 상담할 내용이 많은 환자는 진료 시간이 길어지기 마련인데, 지금까지는 시간이 길어져도 진찰료가 같았다면 앞으로는 그 시간만큼 더 받을 수 있게 되는 것입니다.",
+      "초진진찰료 자체의 금액은 안내 자료에 나와 있지 않아, 2배가 되면 얼마가 되는지는 아직 확인되지 않았습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "참여하지 않아도 불이익은 없습니다. 시범사업이라 의무가 아니고, 안 한다고 해서 다른 수가가 깎이는 일도 없습니다.",
+      "다만 10분 이상 길게 진료하고도 평소 진찰료만 받게 되므로, 받을 수 있었던 금액을 놓치게 됩니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "10분 이상 진료했다는 것을 어떻게 기록하고 증명해야 하는지는 아직 확인되지 않았습니다. 진료 시간을 남기는 방식이 정해질 수 있으니 시행 공지를 확인해 주세요.",
+      "시범사업에 참여하려면 별도 신청이 필요한지도 아직 확인되지 않았습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "이 내용은 2027년에 주목해야 할 정책으로 안내된 것으로, 정확한 시행일과 세부 조건은 아직 확정되지 않았습니다.",
+      "적용 횟수에는 한도가 있습니다. 내과·가정의학과는 환자 한 명당 1년에 6회, 산부인과는 4회까지만 2배로 받을 수 있습니다."
+    ]}
+  ],
+  unknown: [
+    "정확한 시행일",
+    "시범사업 참여 신청이 필요한지, 필요하다면 그 방법",
+    "10분 이상 진료했다는 기록 요건",
+    "초진진찰료 금액과 2배 산정 시 최종 금액"
+  ]
+},
+{
+  id: "integrated-fee", cat: "권고", title: "만성질환 통합관리료 수가 인상",
+  date: null, sortDate: "2027-01-04", dateLabel: "2027년 중", tentative: "시행일 미정",
+  nowText: "2027년에 시행될 정책으로 안내되었으나, 정확한 시행일은 아직 확인되지 않았습니다.",
+  summary: "만성질환 환자를 통합관리할 때 받는 교육·상담료와 고위험 환자관리료가 2027년에 오를 예정입니다. 지금은 교육·상담료가 회당 15,650원, 고위험 환자관리료가 회당 11,310원에서 13,100원인데, 대면 수가는 30%, 비대면 수가는 15% 인상될 예정으로 안내되었습니다.",
+  glance: [
+    "교육·상담료는 환자 한 명당 1년에 10회, 지금 회당 15,650원입니다.",
+    "고위험 환자관리료는 환자 한 명당 1년에 12회, 지금 회당 11,310원에서 13,100원입니다.",
+    "대면 수가는 30%, 비대면 수가는 15% 인상될 예정으로 안내되었습니다.",
+    "의무가 아니므로 하지 않아도 불이익은 없습니다. 다만 인상률이 어느 수가에 적용되는지는 아직 확정되지 않았습니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "만성질환 통합관리를 실시하는 의원이 해당됩니다.",
+      "통합관리는 만성질환 환자에게 교육과 상담을 제공하고, 위험도가 높은 환자는 따로 더 챙겨 관리하는 방식입니다.",
+      "고위험 환자로는 뇌졸중 같은 뇌혈관질환을 가진 환자와, 당뇨병 합병증을 가진 환자가 예로 안내되어 있습니다.",
+      "통합관리에 참여하려면 어떤 요건을 갖추어야 하는지는 아직 확인되지 않았습니다."
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "두 가지 수가가 함께 오를 예정입니다.",
+      {ul: [
+        "교육·상담료는 환자 한 명당 1년에 10회까지, 지금은 회당 15,650원입니다.",
+        "고위험 환자관리료는 환자 한 명당 1년에 12회까지, 지금은 회당 11,310원에서 13,100원입니다."
+      ]},
+      "인상 폭은 대면 수가가 30%, 비대면 수가가 15%로 안내되었습니다. 안내 자료의 배치로 보면 교육·상담료가 대면 30%, 고위험 환자관리료가 비대면 15%로 읽히지만, 어느 수가에 어느 인상률이 적용되는지는 아직 확정되지 않았습니다.",
+      "그래서 인상 후 최종 금액은 아직 단정할 수 없습니다. 다만 지금 금액 기준으로도 환자 한 명을 1년간 관리하면 교육·상담료만으로 15만원이 넘는 구조이므로, 인상되면 그만큼 늘어나는 폭도 적지 않습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "하지 않아도 불이익은 없습니다. 의무 사항이 아니고, 안 한다고 해서 다른 수가가 깎이는 일도 없습니다.",
+      "다만 통합관리를 하지 않으면 이 수가들을 받을 수 없으므로, 받을 수 있었던 금액을 놓치게 됩니다. 뇌혈관질환 환자나 당뇨병 합병증 환자가 많은 의원이라면 한 번 살펴보실 만합니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "통합관리 참여 요건이 무엇인지 아직 확인되지 않았습니다. 시행 공지가 나오면 요건부터 확인해 주세요.",
+      "우리 의원에 고위험에 해당하는 환자가 몇 명이나 되는지 미리 파악해 두시면, 참여했을 때 받을 수 있는 규모를 가늠하기 쉽습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "이 내용은 2027년에 주목해야 할 정책으로 안내된 것으로, 정확한 시행일과 최종 확정 금액은 아직 확인되지 않았습니다.",
+      "특히 인상률이 어느 수가에 적용되는지가 확정되지 않았으므로, 인상 후 금액을 미리 확정된 것처럼 보시면 안 됩니다."
+    ]}
+  ],
+  unknown: [
+    "정확한 시행일",
+    "통합관리 참여 요건",
+    "대면 30%와 비대면 15% 인상률이 각각 어느 수가에 적용되는지",
+    "인상 후 최종 수가 금액"
+  ]
+}
+];
+
+const ITEMS_4 = [
+{
+  id: "checkup-eval-6", cat: "상시 준비", title: "국가검진기관 평가 6주기 준비",
+  date: "2027-12-31", dateLabel: "2027년 12월 31일",
+  nowText: "2027년 말쯤 6주기 검진평가 계획이 발표될 예정입니다.",
+  summary: "국가검진을 하는 병·의원은 2028년 평가를 앞두고 2027년 안에 검사 정확도 기록, 검사를 맡기는 기관의 인증서, 검진 담당자 교육을 미리 챙겨야 합니다. 특히 내시경 소독교육은 1년에 두 번만 열리므로 2027년 12월이 되기 전에 마치는 것이 중요합니다.",
+  glance: [
+    "평가는 3년마다 열리고, 다음 6주기 평가는 2028년에 예정되어 있습니다.",
+    "2027년에는 검사 정확도를 확인한 기록을 반드시 갖추어야 합니다.",
+    "검사를 외부 기관에 맡긴다면 그 기관이 인증을 받았는지 확인해야 합니다.",
+    "검진 담당자 교육은 2025년부터 2027년 사이에 받은 것만 인정됩니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "국가검진기관으로 지정된 병원과 의원이 해당됩니다.",
+      "준비할 내용은 의원에서 실제로 하는 검진 항목에 따라 달라집니다. 하지 않는 검진 항목까지 모두 준비할 필요는 없습니다.",
+      "검사를 직접 하지 않고 외부 기관에 맡기는 의원도 해당됩니다. 이 경우에는 검사를 맡은 기관이 인증을 받았는지가 평가에 반영됩니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "첫째, 검사 결과가 정확한지 외부에서 확인받는 기록을 갖추어야 합니다. 이를 외부정도관리라고 합니다. 공인된 기관의 외부신빙도조사에 참여하면 만점을 받을 수 있지만 비용이 듭니다. 다른 검사실과 결과를 비교하는 방법도 있는데, 이 방법은 비용이 들지 않는 대신 부분 점수만 받습니다.",
+      "둘째, 검사를 맡기는 기관의 인증서를 확인해야 합니다. 병리 분야는 정도관리 인증서, 수탁기관 인증서, 숙련도 평가 참가증 세 가지를 모두 확인합니다. 진단의학 분야는 2027년 우수검사실 인증서를 확인합니다.",
+      "셋째, 검진 담당자 교육을 마쳐야 합니다. 교육은 2025년 1월 1일부터 2027년 12월 31일 사이에 받은 것만 인정됩니다. 내시경 소독교육은 학회에서 1년에 두 번만 운영하므로 일정을 미리 확인해 예약하는 것이 좋습니다.",
+      {ul: [
+        "2027년 외부정도관리 기록을 갖추었는지 확인합니다.",
+        "검사를 맡기는 기관의 인증서 세 가지와 우수검사실 인증서를 확인합니다.",
+        "검진 담당자별로 필요한 교육과 남은 교육 일정을 확인합니다."
+      ]}
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      "평가는 평가 당일의 모습만 보는 것이 아닙니다. 지난 평가에서는 최근 1개월이나 3개월, 길게는 1년에서 3년 사이의 기록을 거슬러 확인했습니다. 그래서 기록은 평가가 가까워진 뒤에 몰아서 만들 수 없습니다.",
+      "평소 기록도 함께 챙겨야 합니다. 지난 평가 기준으로는 검진 후 30일 이내에 비용을 청구하고, 15일 이내에 결과를 알리고, 3일 이내에 검진 정보를 전산에 입력하고, 결과지는 5년 동안 보관해야 했습니다.",
+      "새로 생기는 항목도 있습니다. 6주기부터는 폐기능검사의 정확도를 관리하는 항목이 새로 들어갑니다. 폐기능검사를 하는 의원이라면 이 항목을 미리 살펴보아야 합니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "인증을 받지 않은 기관에 검사를 맡기면 최종 평가에서 점수가 깎입니다.",
+      "외부정도관리 기록이 없거나 교육을 마치지 못하면 해당 항목의 점수를 받지 못합니다.",
+      "그 밖의 제재가 있는지는 아직 자료에서 확인되지 않았습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "내시경 소독교육을 놓치면 다음 교육까지 기다려야 합니다. 2027년 12월이 되기 전에 마칠 수 있도록 일정을 앞당겨 잡는 것이 안전합니다.",
+      "검사를 맡기는 기관과 계약할 때는 2027년 인증을 받은 기관인지 먼저 확인해야 합니다. 계약을 맺은 뒤에 인증이 없다는 사실을 알게 되면 평가 점수에 영향을 줄 수 있습니다."
+    ]}
+  ],
+  unknown: [
+    "검진 항목별로 누가 어떤 교육을 받아야 하는지 전체 목록이 필요합니다.",
+    "외부정도관리 신청 일정과 검사 종류별 비용을 확인해야 합니다.",
+    "평가 등급이 낮을 때 어떤 제재가 있는지 확인해야 합니다.",
+    "2027년 말 계획 발표와 2028년 상반기 자료 제출의 정확한 날짜를 확인해야 합니다.",
+    "폐기능검사 정확도 관리 항목의 구체적인 평가 기준을 확인해야 합니다."
+  ]
+},
+{
+  id: "infection-guidebook", cat: "상시 준비", title: "감염관리 지침서와 기록 평소 준비",
+  date: null,
+  summary: "감염관리는 조사나 점검이 있을 때 급히 만드는 것이 아니라, 평소에 정해 둔 방법과 그 기록이 있어야 제대로 답할 수 있습니다. 지침서 한 권과 교육·손위생·멸균·청소 기록을 평소에 갖추어 두는 항목입니다.",
+  glance: [
+    "모든 의원급 의료기관이 해당됩니다.",
+    "지침서에는 우리 의원 이름과 원장 이름을 넣고, 언제 만들거나 고쳤는지 남겨야 합니다.",
+    "교육 기록, 손위생 확인 기록, 멸균 기록, 청소 기록을 실제로 적어 보관해야 합니다.",
+    "냉장고 온도는 하루 두 번, 직원 교육은 1년에 한 번 이상 챙겨야 합니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "의원급 의료기관 전체가 해당됩니다.",
+      "내시경 지침과 혈액투석 지침은 해당 진료를 하는 의원만 골라서 갖추면 됩니다. 하지 않는 진료의 지침까지 만들 필요는 없습니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "먼저 감염관리 지침서를 우리 의원에 맞게 만들어야 합니다. 지침서에는 손위생, 주사실무, 소독과 멸균, 환경관리, 표준주의, 의료폐기물 같은 내용이 들어갑니다. 의원 이름과 원장 이름을 넣고, 지침을 만들거나 고친 날짜와 승인 기록을 남깁니다.",
+      "지침서만 있어서는 부족합니다. 실제로 했다는 기록이 함께 있어야 합니다. 직원 교육을 했다는 기록, 손위생을 확인한 기록과 그 결과, 멸균을 했다는 기록, 환경을 청소했다는 기록을 그때그때 적어 보관해야 합니다.",
+      "기록은 나중에 한꺼번에 적으면 실제와 달라지기 쉽습니다. 일을 한 날에 바로 적는 습관이 가장 중요합니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      {ul: [
+        "의약품 냉장고 온도는 하루에 두 번 확인해 적습니다. 냉장 보관은 2도에서 8도 사이, 냉동 보관은 영하 15도를 기준으로 합니다.",
+        "의료폐기물은 종류마다 보관할 수 있는 기간이 다릅니다. 일반 폐기물은 15일, 바늘처럼 찔릴 수 있는 폐기물은 30일, 격리 폐기물은 7일입니다.",
+        "직원은 1년에 한 번 이상 감염관리 교육을 받아야 합니다.",
+        "직원은 매년 인플루엔자 예방접종을 받는 것이 좋습니다.",
+        "새 직원은 입사 후 1개월 이내에 잠복결핵 검사를 받아야 합니다. B형간염, 홍역·볼거리·풍진, 수두, 결핵에 대한 면역이 있는지도 확인합니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "감염관리 실태조사에서는 지침이 있는지, 교육을 했는지, 손위생을 확인했는지를 묻습니다. 평소 기록이 있으면 조사에 답할 때 근거를 바로 찾을 수 있습니다.",
+      "지침이 정해져 있으면 직원이 바뀌어도 같은 방법으로 일할 수 있습니다. 감염 사고가 생겼을 때도 무엇을 먼저 해야 하는지 빠르게 판단할 수 있습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "지침과 기록이 없으면 실태조사에 답하기 어렵고, 점검이 있을 때도 설명할 근거가 부족합니다.",
+      "교육이나 손위생 확인을 실제로 했더라도 기록이 없으면 했다는 사실을 보여 주기 어렵습니다."
+    ]}
+  ],
+  unknown: [
+    "지침을 갖추는 것이 법으로 정해진 의무인지, 의무라면 근거가 무엇인지 확인해야 합니다.",
+    "기록을 몇 년 동안 보관해야 하는지 확인해야 합니다.",
+    "직원 교육과 손위생 확인을 얼마나 자주 해야 하는지 의원 규모에 맞는 기준을 확인해야 합니다."
+  ]
+},
+{
+  id: "endoscope", cat: "상시 준비", title: "내시경 세척과 소독 평소 관리",
+  date: null, only: "내시경 하는 의원만",
+  summary: "내시경을 하는 의원은 사용한 내시경을 씻고 소독하는 여섯 단계를 매번 지켜야 합니다. 소독 교육 기록과 소독 관리 기록도 함께 갖추어야 조사와 평가에서 설명할 수 있습니다.",
+  glance: [
+    "소화관내시경을 하는 의원과 내시경실이 해당됩니다.",
+    "전세척, 세척, 소독, 헹굼, 건조, 보관의 여섯 단계를 지킵니다.",
+    "자동세척소독기를 써도 앞 단계인 전세척과 세척은 건너뛸 수 없습니다.",
+    "소독 교육 기록과 최근 3개월 소독 기록을 보관합니다."
+  ],
+  steps: ["전세척", "세척", "소독", "헹굼", "건조", "보관"],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "위내시경이나 대장내시경처럼 소화관내시경을 시행하는 의원과 내시경실이 해당됩니다.",
+      "내시경을 하지 않는 의원은 이 항목을 준비할 필요가 없습니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "내시경 재처리는 여섯 단계로 이루어집니다. 사용 직후 오염을 닦아 내는 전세척, 솔과 세제로 씻는 세척, 소독제에 담그는 소독, 깨끗이 헹구는 헹굼, 물기를 없애는 건조, 그리고 보관입니다.",
+      "자동세척소독기를 사용하더라도 전세척과 세척은 기계가 대신해 주지 않습니다. 이 단계를 소홀히 하면 소독을 해도 감염 위험이 높아집니다.",
+      "소독제는 식품의약품안전처의 승인을 받은 높은 수준의 소독제를 사용해야 합니다. 소독제마다 정해진 농도, 온도, 담그는 시간을 지켜야 하고, 소독제가 아직 효과가 있는지 시험지로 확인해야 합니다.",
+      "보관하기 전에는 내시경을 완전히 말려야 합니다. 물기가 남아 있으면 보관 중에 세균이 자랄 수 있습니다. 송수병은 매일 소독하는 것이 권장됩니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      {ul: [
+        "시술하는 의사와 세척하는 직원은 최근 3년 이내에 소독 교육을 받은 기록을 보관합니다.",
+        "소독 관리 기록과 소독제 농도를 확인한 기록은 최근 3개월분을 유지합니다.",
+        "소독제 유효기간과 농도 확인 결과를 그때그때 적습니다.",
+        "세척하는 공간과 보관하는 공간이 섞이지 않도록 동선을 정합니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "여섯 단계를 매번 지키면 내시경을 통해 감염이 옮는 일을 예방할 수 있습니다.",
+      "실태조사에서는 내시경실에 대해 소독 지침, 교육, 소독제, 건조와 보관 방법을 묻습니다. 검진기관 평가에서도 소독 기록과 교육을 확인합니다. 평소 기록이 있으면 두 가지 모두에 대응할 수 있습니다."
+    ]},
+    {k: "risk", t: "안 하면 생기는 일", b: [
+      "소독 교육 기록이나 소독 관리 기록이 부족하면 검진기관 평가에서 점수가 깎일 수 있습니다.",
+      "전세척과 세척을 건너뛰면 소독 효과가 떨어져 환자에게 감염이 옮을 위험이 커집니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "소독제는 종류마다 농도와 담그는 시간이 다릅니다. 다른 소독제로 바꿀 때는 사용 조건을 다시 확인해야 합니다.",
+      "소독한 내시경을 보관할 때는 다시 오염되지 않도록 주의해야 합니다."
+    ]}
+  ],
+  unknown: [
+    "내시경 종류별로 균 배양 검사를 얼마나 자주 해야 하는지 확인해야 합니다.",
+    "소독한 내시경을 보관할 수 있는 기간의 기준을 확인해야 합니다.",
+    "소독 교육을 어디에서 받을 수 있고 몇 시간 들어야 하는지 확인해야 합니다."
+  ]
+},
+{
+  id: "dialysis", cat: "상시 준비", title: "인공신장실 감염관리 평소 관리",
+  date: null, only: "인공신장실 운영 의원만",
+  summary: "인공신장실을 운영하는 의원만 해당되는 항목입니다. 투석에 쓰는 물의 검사, 간염 환자의 격리, 투석기 소독 주기를 평소에 관리해야 합니다.",
+  glance: [
+    "인공신장실을 운영하는 의원만 해당됩니다.",
+    "투석용수의 세균 수와 내독소 수치를 기준 아래로 유지합니다.",
+    "환자마다 투석기를 헹구고 표면을 소독하며, 한 달에 한 번 더 강한 소독을 합니다.",
+    "B형간염과 C형간염 검사를 정해진 일정대로 챙깁니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "인공신장실, 즉 혈액투석실을 운영하는 의원만 해당됩니다.",
+      "투석을 하지 않는 의원은 이 항목을 준비할 필요가 없습니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "투석에 쓰는 물은 정기적으로 검사해야 합니다. 세균 수는 1밀리리터당 100개 미만, 내독소는 1밀리리터당 0.25단위 미만이 기준입니다. 내독소는 세균이 죽은 뒤 남는 물질로, 많으면 환자에게 열이 나는 등의 반응을 일으킬 수 있습니다.",
+      "환자 한 명이 투석을 마칠 때마다 투석기를 헹구고 표면을 소독해야 합니다. 한 달에 한 번은 4퍼센트 차아염소산나트륨으로 소독합니다.",
+      "B형간염과 C형간염 검사는 정해진 일정에 따라 반복해서 해야 합니다. 감염이 있는 환자는 격리 병상을 사용하고, 침상에 표시를 해 다른 환자와 섞이지 않게 합니다.",
+      "혈관에 바늘을 찌를 때는 소독한 뒤 완전히 마른 것을 확인하고, 장갑 같은 보호구를 착용해야 합니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      {ul: [
+        "투석용수 검사 일정과 결과를 기록으로 남깁니다.",
+        "검사 결과가 기준을 넘었을 때 무엇을 할지 미리 정해 둡니다.",
+        "격리 병상과 격리 표시를 준비해 둡니다.",
+        "간염 검사 일정을 환자별로 관리합니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "투석 환자는 혈액을 통해 감염이 옮을 위험이 큽니다. 물 검사와 격리, 표면 소독을 평소에 지키면 이런 감염을 예방할 수 있습니다.",
+      "실태조사에서는 인공신장실에 대해 투석용수 검사, 격리 병상, 표면 소독 시점을 묻습니다. 평소 기록이 있으면 조사에 답하기 쉽습니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "투석용수 검사는 한 번으로 끝나지 않습니다. 정해진 주기마다 반복하고 결과를 남겨야 합니다.",
+      "검사 결과가 나쁘게 나왔을 때의 조치 방법을 미리 정해 두지 않으면 대응이 늦어질 수 있습니다."
+    ]}
+  ],
+  unknown: [
+    "투석용수의 세균과 내독소 검사를 정확히 얼마나 자주 해야 하는지 확인해야 합니다.",
+    "B형간염과 C형간염 검사의 구체적인 반복 일정이 필요합니다.",
+    "격리 병상의 시설 기준을 의원 규모에 맞게 확인해야 합니다."
+  ]
+},
+{
+  id: "environment", cat: "상시 준비", title: "환경 청소와 소독, 주사 준비, 표준주의 평소 지침",
+  date: null,
+  summary: "모든 의원이 평소에 지켜야 하는 감염관리의 기본입니다. 손위생, 안전한 주사 준비, 환경 표면 청소와 소독, 환자 상태에 맞는 주의 방법을 현장에서 실천하는 항목입니다.",
+  glance: [
+    "의원급 의료기관의 모든 종사자가 해당됩니다.",
+    "손위생은 환자 접촉 전후 등 다섯 가지 시점에 합니다.",
+    "주사기와 바늘은 한 번만 쓰고, 준비한 주사는 1시간 이내에 놓습니다.",
+    "자주 만지는 표면은 더 자주 청소하고 소독합니다."
+  ],
+  sections: [
+    {k: "who", t: "누가 해당되나요?", b: [
+      "의원급 의료기관 전체와 그곳에서 일하는 모든 종사자가 해당됩니다.",
+      "청소와 소독을 맡은 환경관리 직원도 포함됩니다."
+    ]},
+    {k: "todo", t: "무엇을 해야 하나요?", b: [
+      "손위생은 다섯 가지 시점에 합니다. 환자를 만지기 전, 깨끗한 처치를 하기 전, 체액에 닿을 위험이 있었던 뒤, 환자를 만진 뒤, 환자 주변 물건을 만진 뒤입니다. 주사 준비를 할 때는 주사 기구를 만지기 전, 주사제를 만지기 전, 준비하기 전, 놓기 전과 놓은 뒤, 장갑을 끼기 전과 벗은 뒤에도 손위생을 합니다.",
+      "주사기와 바늘은 한 번만 사용하고 다시 쓰지 않습니다. 주사제는 놓기 직전에 준비하고, 준비한 뒤에는 가능한 한 빨리, 늦어도 1시간 이내에 놓아야 합니다. 한 환자에게만 쓰는 바이알과 앰플은 남은 양을 버리고, 여러 번 쓰는 바이알은 개봉한 날짜와 사용할 수 있는 기간을 적어 둡니다.",
+      "앰플을 자른 부위와 바이알 고무마개는 알코올로 소독한 뒤 완전히 마를 때까지 기다렸다가 바늘을 넣어야 합니다.",
+      "환경 표면은 정해진 주기대로 청소하고 소독합니다. 문손잡이, 전등 스위치, 침대 난간처럼 손이 자주 닿는 곳은 더 자주 닦아야 합니다. 청소한 내용은 기록으로 남깁니다.",
+      "혈액이나 체액이 묻으면 양에 따라 소독 방법이 달라집니다. 10밀리리터보다 적으면 낮은 수준의 소독제로 닦고, 10밀리리터 이상이면 먼저 흡수해 버린 뒤 더 강한 소독제로 닦습니다.",
+      "표준주의는 모든 환자에게 기본으로 적용하는 방법입니다. 손위생, 기침 예절, 보호구 착용이 여기에 들어갑니다. 결핵, 수두, 홍역처럼 공기로 옮는 병은 N95 마스크를 쓰고, 비말로 옮는 병은 수술용 마스크를 쓰는 등 병의 전파 방법에 따라 주의 방법을 달리합니다."
+    ]},
+    {k: "prep", t: "미리 준비할 것", b: [
+      {ul: [
+        "손씻기 시설과 손소독제를 필요한 장소마다 갖추고, 유효기간을 확인합니다.",
+        "장갑, 마스크, 가운, 고글 같은 보호구를 언제든 쓸 수 있게 준비합니다.",
+        "청소 주기와 담당자를 정하고, 청소 기록을 남깁니다.",
+        "소독제는 공인 기관의 인증을 받은 제품을 고르고, 농도와 유효기간을 확인합니다."
+      ]}
+    ]},
+    {k: "gain", t: "하면 좋은 점", b: [
+      "손위생과 안전한 주사 준비, 환경 청소는 의료기관에서 생기는 감염을 막는 가장 기본적인 방법입니다.",
+      "실태조사에서는 손위생, 보호구, 주사실무, 환경관리를 공통으로 묻습니다. 평소 실천과 기록이 있으면 조사에 답할 근거가 됩니다."
+    ]},
+    {k: "note", t: "주의할 점", b: [
+      "지침에 적힌 강한 권고 표시는 법으로 정해진 의무라는 뜻이 아닙니다. 권고의 강도를 나타내는 표시이므로, 법적 의무와 구분해서 이해해야 합니다.",
+      "넓은 표면을 닦을 때는 알코올을 쓰지 않습니다. 먼지가 날리는 청소 방법도 피해야 합니다.",
+      "장갑을 꼈다고 해서 손위생을 대신할 수는 없습니다. 장갑은 환자마다 바꾸고, 벗은 뒤에는 손위생을 해야 합니다."
+    ]}
+  ],
+  unknown: [
+    "의원 규모에 맞는 청소 주기의 구체적인 기준이 필요합니다.",
+    "소독제 종류별로 어떤 표면에 쓸 수 있는지 확인해야 합니다.",
+    "격리가 필요한 환자가 왔을 때 의원에서 실제로 할 수 있는 조치 범위를 확인해야 합니다."
+  ]
+}
+];
+
+// '일정' 탭 원문
+const SCHEDULE = [
+  {m: "2026년 12월", rows: [
+    {d: "12월 18일", t: "검체검사 위·수탁 계약 현황 신고기간이 끝납니다.", id: "lab-contract-report"},
+    {d: "12월 24일", t: "마약류 의약품 DUR 확인이 의무가 되고, 비대면 진료가 정식 제도로 시작됩니다.", id: "narcotics-dur"},
+    {d: "12월 31일", t: "이날까지 검체검사 계약을 신고하지 않으면 진료비 지급이 제한될 수 있습니다.", id: "lab-contract-report"}
+  ]},
+  {m: "2027년 1월", rows: [
+    {d: "1월 1일", t: "약제급여와 결핵 적정성 평가의 대상 기간이 시작됩니다.", id: "drug-eval"},
+    {d: "1월", t: "검체검사 위·수탁 수가 개편이 시행되고, 결과지표 자율참여제 1분기 신청 모집이 예정돼 있습니다.", id: "lab-fee-reform"},
+    {d: "1월 31일", t: "감염관리 실태조사가 끝납니다.", id: "infection-survey"}
+  ]},
+  {m: "2027년 2월", rows: [
+    {d: "2월", t: "천식·COPD 적정성 평가의 대상 기간이 시작됩니다.", id: "asthma-copd-eval"}
+  ]},
+  {m: "2027년 3월", rows: [
+    {d: "3월", t: "고혈압·당뇨병 적정성 평가 기간이 시작됩니다.", id: "htn-dm-eval"},
+    {d: "3월", t: "학생건강검진이 건강보험 검진과 통합되어 운영되기 시작합니다.", id: "student-checkup"}
+  ]},
+  {m: "2027년 중 (시행일 미정)", rows: [
+    {d: "미정", t: "만성질환관리료 확대와 수가 인상", id: "chronic-fee"},
+    {d: "미정", t: "일차의료 심층질환 시범사업 신설", id: "deep-disease"},
+    {d: "미정", t: "만성질환 통합관리료 수가 인상", id: "integrated-fee"}
+  ], soft: true},
+  {m: "2027년 12월", rows: [
+    {d: "12월", t: "검진인력 교육 인정기간이 끝납니다. 내시경 소독교육은 12월 전에 마쳐 두는 것이 좋습니다.", id: "checkup-eval-6"},
+    {d: "12월", t: "검진기관평가 6주기 계획이 발표될 예정입니다.", id: "checkup-eval-6"}
+  ]},
+  {m: "2028년", rows: [
+    {d: "상반기", t: "검진기관평가 증빙 자료를 냅니다.", id: "checkup-eval-6"},
+    {d: "하반기", t: "약제평가 결과와 가감지급이 정해지고, 4분기 적정성 평가 결과가 공개될 예정입니다.", id: "drug-eval"}
+  ]}
+];
+
+const ROUTINE = [
+  {p: "매일", items: ["의약품 냉장고 온도를 하루 두 번 기록합니다.", "내시경 송수병을 소독합니다.", "진료실과 대기실 표면을 청소합니다."]},
+  {p: "매주", items: ["의료폐기물 보관기간이 지나지 않았는지 확인합니다.", "소독제의 유효기간과 농도를 확인합니다.", "손위생 안내문과 보호구가 잘 비치돼 있는지 봅니다."]},
+  {p: "매월", items: ["인공신장실이 있으면 투석기를 소독합니다.", "검사실 폐수 수거와 장부를 정리합니다.", "약제평가 지표가 어떻게 나오고 있는지 확인합니다."]},
+  {p: "반기마다", items: ["비대면 진료를 했다면 비급여 진료비와 진료 건수를 보고합니다.", "손위생이 잘 지켜지는지 점검합니다."]},
+  {p: "연 1회", items: ["직원 감염관리 교육을 합니다.", "인플루엔자 예방접종을 챙깁니다.", "멸균기 정기점검을 받습니다."]}
+];
+
+</script>
+<script>
+(function(){
+'use strict';
+var ITEMS = [].concat(ITEMS_1, ITEMS_2, ITEMS_3, ITEMS_4);
+var BY = {}; ITEMS.forEach(function(it){ BY[it.id] = it; });
+var CAT_ORDER = ['필수','제도변경','권고','상시 준비'];
+var CAT_DESC = {'필수':'꼭 해야 하는 것','제도변경':'제도가 바뀌는 것','권고':'하면 좋은 것','상시 준비':'평소에 준비할 것'};
+var SEC_ORDER = ['who','when','todo','prep','risk','gain','note'];
+var OPEN = {who:1, when:1, todo:1};
+var DATE_NOTE = {
+  'lab-contract-report':'신고기간 종료', 'narcotics-dur':'의무화 시행', 'telemedicine':'정식 제도 시행',
+  'infection-survey':'조사 응답 마감', 'lab-fee-reform':'개편 시행', 'drug-eval':'평가 대상기간 시작',
+  'tb-eval':'평가 대상기간 시작', 'asthma-copd-eval':'평가 대상기간 시작', 'htn-dm-eval':'평가 대상기간 시작(예정안)',
+  'student-checkup':'통합 운영 시작', 'checkup-eval-6':'검진인력 교육 인정기간 종료',
+  'result-indicator':'신청 모집 예정 · 날짜 미정', 'chronic-fee':'시행일 미정', 'deep-disease':'시행일 미정', 'integrated-fee':'시행일 미정'
+};
+var EXTRA_NOTE = {'lab-contract-report':'미신고 시 진료비 지급 제한 기준일'};
+
+/* 달력 일정: 각 항목 본문에 적힌 날짜만 사용 */
+var CAL = [
+  {d:'2026-12-18', id:'lab-contract-report', t:'검체검사 위·수탁 계약 신고기간 종료'},
+  {d:'2026-12-24', id:'narcotics-dur', t:'마약류 의약품 DUR 확인 의무화 시행'},
+  {d:'2026-12-24', id:'telemedicine', t:'비대면 진료 본사업(정식 제도) 시행'},
+  {d:'2026-12-31', id:'lab-contract-report', t:'검체검사 계약 신고 기한 · 미신고 시 진료비 지급 제한 가능'},
+  {d:'2027-01-01', id:'drug-eval', t:'약 처방 적정성 평가 대상기간 시작'},
+  {d:'2027-01-01', id:'tb-eval', t:'결핵 진료 적정성 평가 대상기간 시작'},
+  {m:'2027-01', w:'1월부터', id:'lab-fee-reform', t:'검체검사 위·수탁 제도·수가 개편 시행'},
+  {m:'2027-01', w:'1분기 중', id:'result-indicator', t:'고혈압·당뇨병 결과지표 자율참여제 신청 모집 예정(날짜 미정)'},
+  {d:'2027-01-31', id:'infection-survey', t:'의원급 감염관리 실태조사 응답 마감'},
+  {d:'2027-02-01', id:'asthma-copd-eval', t:'천식·COPD 진료 적정성 평가 대상기간 시작'},
+  {m:'2027-02', w:'1분기 중', id:'result-indicator', t:'결과지표 자율참여제 신청 모집 예정(날짜 미정)'},
+  {d:'2027-03-01', id:'htn-dm-eval', t:'고혈압·당뇨병 적정성 평가 대상기간 시작(예정안)'},
+  {m:'2027-03', w:'3월부터', id:'student-checkup', t:'학생건강검진 국가검진 통합 운영 시작'},
+  {m:'2027-03', w:'1분기 중', id:'result-indicator', t:'결과지표 자율참여제 신청 모집 예정(날짜 미정)'},
+  {d:'2027-06-30', id:'tb-eval', t:'결핵 적정성 평가 대상기간 종료', end:1},
+  {m:'2027-11', w:'12월 전', id:'checkup-eval-6', t:'내시경 소독교육 이수 권장 시한(교육은 연 2회만 열림)'},
+  {m:'2027-12', w:'연말', id:'checkup-eval-6', t:'국가검진기관 평가 6주기 계획 발표 예정'},
+  {d:'2027-12-31', id:'checkup-eval-6', t:'검진인력 교육 인정기간 종료(2025.1.1~2027.12.31 이수분 인정)'},
+  {d:'2027-12-31', id:'drug-eval', t:'약 처방 적정성 평가 대상기간 종료', end:1},
+  {d:'2028-01-31', id:'asthma-copd-eval', t:'천식·COPD 평가 대상기간 종료', end:1},
+  {d:'2028-02-29', id:'htn-dm-eval', t:'고혈압·당뇨병 평가 대상기간 종료(예정안)', end:1}
+];
+var LATER = [
+  {p:'2028년 상반기', id:'checkup-eval-6', t:'국가검진기관 평가 증빙 자료 제출'},
+  {p:'2028년 하반기', id:'drug-eval', t:'약 처방 적정성 평가 결과 통보와 가감지급'},
+  {p:'2028년 하반기', id:'lab-fee-reform', t:'검체검사 비용 재분석 후 추가 조정 예정'},
+  {p:'2028년 4분기', id:'tb-eval', t:'결핵 진료 적정성 평가 결과 공개 예정'},
+  {p:'2028년 4분기', id:'asthma-copd-eval', t:'천식·COPD 진료 적정성 평가 결과 공개 예정'},
+  {p:'2028년 4분기', id:'htn-dm-eval', t:'고혈압·당뇨병 진료 적정성 평가 결과 공개 예정'}
+];
+var UNDATED = ['chronic-fee','deep-disease','integrated-fee'];
+var M_FIRST = [2026, 11], M_LAST = [2028, 1]; // 0-based month
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function hl(s){ return esc(s).replace(/(\d[\d,.]*(?:~\d[\d,.]*)?\s?(?:%|퍼센트|만\s?원|원))/g, '<b class="n">$1</b>'); }
+function ck(c){ return c === '상시 준비' ? '상시' : c; }
+function catTag(c){ return '<span class="cat c-' + ck(c) + '">' + esc(c) + '</span>'; }
+function dot(c, end){ return '<span class="dot d-' + ck(c) + (end ? ' end' : '') + '"></span>'; }
+
+var now = new Date(), T = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+function parse(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +(p[2]||1)); }
+function key(y, m, d){ return y + '-' + String(m+1).padStart(2,'0') + (d ? '-' + String(d).padStart(2,'0') : ''); }
+function dd(s){ return Math.round((parse(s) - T) / 864e5); }
+var WD = ['일','월','화','수','목','금','토'];
+function md(s){ var d = parse(s); return (d.getMonth()+1) + '월 ' + d.getDate() + '일'; }
+function ddTag(n){
+  if (n < 0) return '<span class="dd l">지남</span>';
+  return '<span class="dd ' + (n <= 7 ? 'u' : n <= 31 ? 's' : 'l') + '">' + (n === 0 ? '오늘' : 'D-' + n) + '</span>';
+}
+var todayKey = key(T.getFullYear(), T.getMonth(), T.getDate()), monthKeyNow = key(T.getFullYear(), T.getMonth());
+CAL.forEach(function(e){ e.it = BY[e.id]; });
+var DAYEV = CAL.filter(function(e){ return e.d; });
+var BYDAY = {}; DAYEV.forEach(function(e){ (BYDAY[e.d] = BYDAY[e.d] || []).push(e); });
+function monthEvents(mk){ return CAL.filter(function(e){ return (e.d && e.d.slice(0,7) === mk) || e.m === mk; }); }
+
+/* 일정 행 */
+function rowHTML(e, opt){
+  opt = opt || {};
+  var it = e.it, box, meta = catTag(it.cat), past = false;
+  if (e.d){
+    var d = parse(e.d), n = dd(e.d); past = n < 0;
+    box = '<span class="dbox"><b>' + (opt.full ? (d.getMonth()+1) + '.' + d.getDate() : d.getDate()) + '</b><small>' + WD[d.getDay()] + '요일</small></span>';
+    if (!e.end) meta += ddTag(n); else meta += '<span class="tag">기간 종료</span>';
+  } else {
+    box = '<span class="dbox mo"><b>' + esc(e.w || e.p || '') + '</b></span>';
+  }
+  if (it.tentative && !e.end) meta += '<span class="tag">' + esc(it.tentative) + '</span>';
+  return '<button class="row chev' + (e.end ? ' end' : '') + (past && !opt.keep ? ' past' : '') + '" data-id="' + it.id + '">' + box +
+    '<span class="txt"><span class="t">' + esc(e.t) + '</span><span class="m">' + meta + '</span></span></button>';
+}
+
+/* ---------- 홈 ---------- */
+function renderHome(){
+  var up = DAYEV.filter(function(e){ return !e.end && dd(e.d) >= 0; });
+  var h = '';
+  if (up.length){
+    var f = up[0], same = up.filter(function(e){ return e.d === f.d; }), n = dd(f.d);
+    h += '<section class="card hero" aria-label="가장 가까운 일정"><div class="big' + (n <= 7 ? '' : ' s') + '"><b>' + (n === 0 ? '오늘' : 'D-' + n) + '</b><small>' + (n === 1 ? '내일' : n === 0 ? '' : '남음') + '</small></div>' +
+      '<div class="info"><div class="k">가장 가까운 일정</div><div class="date">' + md(f.d) + ' ' + WD[parse(f.d).getDay()] + '요일</div><div class="its">' +
+      same.map(function(e){ return '<button data-id="' + e.it.id + '"><span class="t">' + esc(e.it.title) + '</span><span class="s">' + hl(e.it.id === 'lab-contract-report' && e.d === '2026-12-31' ? e.it.extraDates[0].text : e.it.nowText) + '</span></button>'; }).join('') +
+      '</div></div></section>';
+  }
+  var y = T.getFullYear(), m = T.getMonth();
+  [[y, m], [m === 11 ? y+1 : y, (m+1) % 12]].forEach(function(ym, i){
+    var mk = key(ym[0], ym[1]), evs = monthEvents(mk);
+    var label = (i === 0 ? '이번 달' : '다음 달') + ' · ' + (ym[1]+1) + '월';
+    h += '<div class="sec-h"><h2>' + label + '</h2><button class="more" data-gocal="' + mk + '">달력에서 보기 ›</button></div>';
+    var rest = evs.filter(function(e){ return !e.d || dd(e.d) >= 0; });
+    var done = evs.length - rest.length;
+    h += '<div class="card rows">' + (rest.length ? rest.map(function(e){ return rowHTML(e); }).join('') : '<div class="emptyrow">남은 일정이 없습니다.</div>') +
+      (done ? '<div class="emptyrow" style="padding-top:6px;font-size:13px">이달에 지난 일정 ' + done + '건은 달력에서 볼 수 있습니다.</div>' : '') + '</div>';
+  });
+  var counts = {}; ITEMS.forEach(function(it){ counts[it.cat] = (counts[it.cat] || 0) + 1; });
+  h += '<div class="sec-h"><h2>분류별로 보기</h2><p>전체 ' + ITEMS.length + '개 항목</p></div><div class="tiles">' + CAT_ORDER.map(function(c){
+    return '<button class="tile" data-gocat="' + c + '">' + catTag(c) + '<div class="n">' + counts[c] + '<small>개</small></div><span class="l">' + CAT_DESC[c] + '</span></button>';
+  }).join('') + '</div>';
+  h += '<div class="sec-h"><h2>시행일이 아직 안 정해진 것</h2></div><div class="card rows">' + UNDATED.map(function(id){
+    var it = BY[id]; return rowHTML({it: it, t: it.title, w: '2027년 중'});
+  }).join('') + '</div>';
+  document.getElementById('v-home').innerHTML = h;
+}
+
+/* ---------- 달력 ---------- */
+var calY, calM, calSel = null, calMode = 'month'; // month | later | undated
+(function(){ var y = T.getFullYear(), m = T.getMonth();
+  var t = y*12+m, a = M_FIRST[0]*12+M_FIRST[1], b = M_LAST[0]*12+M_LAST[1];
+  t = Math.min(Math.max(t, a), b); calY = Math.floor(t/12); calM = t % 12; })();
+function monthList(){ var out = [], t = M_FIRST[0]*12+M_FIRST[1], b = M_LAST[0]*12+M_LAST[1]; for (; t <= b; t++) out.push([Math.floor(t/12), t%12]); return out; }
+function renderCal(){
+  var h = '<div class="mchips" id="mchips">';
+  var prevY = null;
+  monthList().forEach(function(ym){
+    var mk = key(ym[0], ym[1]), n = monthEvents(mk).length, on = calMode === 'month' && ym[0] === calY && ym[1] === calM;
+    h += '<button class="mchip' + (n ? '' : ' empty') + '" data-mk="' + mk + '" aria-pressed="' + on + '"><small>' + (ym[0] !== prevY ? ym[0] : '') + '</small><b>' + (ym[1]+1) + '월</b><span class="cnt">' + (n ? n + '건' : '-') + '</span></button>';
+    prevY = ym[0];
+  });
+  h += '<button class="mchip" data-mode="later" aria-pressed="' + (calMode === 'later') + '"><small>2028</small><b>이후</b><span class="cnt">' + LATER.length + '건</span></button>';
+  h += '<button class="mchip" data-mode="undated" aria-pressed="' + (calMode === 'undated') + '"><small>2027</small><b>미정</b><span class="cnt">' + UNDATED.length + '건</span></button></div>';
+
+  if (calMode === 'later'){
+    h += '<div class="listh"><h3>2028년 이후 예정</h3></div><div class="card rows">' + LATER.map(function(e){ return rowHTML({it: BY[e.id], t: e.t, p: e.p}); }).join('') + '</div>';
+  } else if (calMode === 'undated'){
+    h += '<div class="listh"><h3>2027년 중 · 시행일 미정</h3></div><div class="card rows">' + UNDATED.map(function(id){ var it = BY[id]; return rowHTML({it: it, t: it.title, w: '2027년 중'}); }).join('') + '</div>';
+  } else {
+    var a = M_FIRST[0]*12+M_FIRST[1], b = M_LAST[0]*12+M_LAST[1], t = calY*12+calM;
+    h += '<div class="card"><div class="mhead"><button class="mnav" data-step="-1" aria-label="이전 달"' + (t <= a ? ' disabled' : '') + '><i></i></button><h2>' + calY + '년 ' + (calM+1) + '월</h2><button class="mnav nx" data-step="1" aria-label="다음 달"' + (t >= b ? ' disabled' : '') + '><i></i></button></div>';
+    h += '<div class="grid">' + WD.map(function(w){ return '<div class="wd">' + w + '</div>'; }).join('');
+    var first = new Date(calY, calM, 1).getDay(), days = new Date(calY, calM+1, 0).getDate();
+    for (var i = 0; i < first; i++) h += '<div></div>';
+    for (var d = 1; d <= days; d++){
+      var k = key(calY, calM, d), evs = BYDAY[k] || [], wd = (first + d - 1) % 7;
+      var cls = 'cell' + (wd === 0 ? ' sun' : wd === 6 ? ' sat' : '') + (evs.length ? ' has' : '') + (k === todayKey ? ' today' : '') + (k === calSel ? ' sel' : '') + (dd(k) < 0 ? ' pastd' : '');
+      h += '<button class="' + cls + '"' + (evs.length ? ' data-day="' + k + '"' : ' tabindex="-1" aria-hidden="true"') + '><span class="num">' + d + '</span><span class="dots">' +
+        evs.slice(0,3).map(function(e){ return dot(e.it.cat, e.end); }).join('') + '</span>' + (evs.length ? '<span class="sr">일정 ' + evs.length + '건</span>' : '') + '</button>';
+    }
+    h += '</div><div class="legend2">' + CAT_ORDER.map(function(c){ return '<span>' + dot(c) + esc(c) + '</span>'; }).join('') + '<span>' + dot('필수', 1) + '기간 종료</span></div></div>';
+    var mk = key(calY, calM), all = monthEvents(mk);
+    if (calSel){
+      var sel = BYDAY[calSel] || [], sd = parse(calSel);
+      h += '<div class="listh"><h3>' + (sd.getMonth()+1) + '월 ' + sd.getDate() + '일 ' + WD[sd.getDay()] + '요일</h3><button data-clearday="1">' + (calM+1) + '월 전체 보기</button></div>';
+      h += '<div class="card rows">' + sel.map(function(e){ return rowHTML(e, {keep:1}); }).join('') + '</div>';
+    } else {
+      h += '<div class="listh"><h3>' + (calM+1) + '월 일정' + (all.length ? ' ' + all.length + '건' : '') + '</h3></div>';
+      if (!all.length) h += '<div class="card"><div class="emptyrow">이달에는 정해진 일정이 없습니다. 위에서 다른 달을 눌러 보세요.</div></div>';
+      else {
+        var dayE = all.filter(function(e){ return e.d; }), monE = all.filter(function(e){ return !e.d; });
+        h += '<div class="card rows">';
+        if (dayE.length) h += dayE.map(function(e){ return rowHTML(e, {keep:1}); }).join('');
+        if (monE.length) h += '<div class="subh">이달 중 (정확한 날짜 없음)</div>' + monE.map(function(e){ return rowHTML(e); }).join('');
+        h += '</div>';
+      }
+    }
+  }
+  var el = document.getElementById('v-cal'); el.innerHTML = h;
+  var on = el.querySelector('.mchip[aria-pressed="true"]');
+  if (on){ var box = document.getElementById('mchips'); box.scrollLeft = on.offsetLeft - box.clientWidth/2 + on.clientWidth/2; }
+}
+function goMonth(mk){ var p = mk.split('-'); calY = +p[0]; calM = +p[1]-1; calSel = null; calMode = 'month'; renderCal(); }
+
+/* ---------- 전체 항목 ---------- */
+var filt = '전체', query = '';
+function itemDateText(it){
+  if (it.date){
+    var n = dd(it.date), d = parse(it.date);
+    if (it.monthOnly) return '<span class="d">' + esc(it.dateLabel) + '부터</span>' + (n >= 0 ? ddTag(n) : '');
+    return '<span class="d">' + (d.getFullYear() !== T.getFullYear() ? d.getFullYear() + '년 ' : '') + md(it.date) + '</span>' + ddTag(n);
+  }
+  if (it.dateLabel) return '<span class="d">' + esc(it.dateLabel) + '</span>';
+  return '<span>상시</span>';
+}
+function itemRow(it){
+  return '<button class="card item" data-id="' + it.id + '"><span class="t">' + esc(it.title) + '</span><span class="s">' + esc(it.summary) + '</span>' +
+    '<span class="m">' + catTag(it.cat) + itemDateText(it) + (it.tentative ? '<span class="tag">' + esc(it.tentative) + '</span>' : '') + (it.only ? '<span class="tag">' + esc(it.only) + '</span>' : '') + '</span></button>';
+}
+function hay(it){ return (it.title + ' ' + it.summary + ' ' + (it.glance || []).join(' ')).toLowerCase(); }
+function renderChips(){
+  var counts = {}; ITEMS.forEach(function(it){ counts[it.cat] = (counts[it.cat] || 0) + 1; });
+  document.getElementById('chips').innerHTML = ['전체'].concat(CAT_ORDER).map(function(c){
+    return '<button class="chip" data-f="' + c + '" aria-pressed="' + (filt === c) + '">' + esc(c) + '<small>' + (c === '전체' ? ITEMS.length : counts[c] || 0) + '</small></button>';
+  }).join('');
+}
+function renderList(){
+  var q = query.trim().toLowerCase(), h = '', any = false;
+  CAT_ORDER.forEach(function(c){
+    if (filt !== '전체' && filt !== c) return;
+    var arr = ITEMS.filter(function(it){ return it.cat === c && (!q || hay(it).indexOf(q) >= 0); });
+    if (!arr.length) return; any = true;
+    h += '<div class="grph">' + catTag(c) + '<span>' + esc(CAT_DESC[c]) + ' · ' + arr.length + '개</span></div>' + arr.map(itemRow).join('');
+  });
+  document.getElementById('list').innerHTML = any ? h : '<p class="empty">검색 결과가 없습니다.</p>';
+}
+
+/* ---------- 체크리스트 ---------- */
+var CK_KEY = 'clinic-guide-check-v1', ckd = {};
+try { ckd = JSON.parse(localStorage.getItem(CK_KEY) || '{}') || {}; } catch(e){ ckd = {}; }
+function saveCk(){ try { localStorage.setItem(CK_KEY, JSON.stringify(ckd)); } catch(e){} }
+function ckRow(k, title, sub, pre){
+  return '<label class="ck"><input type="checkbox" data-ck="' + esc(k) + '"' + (ckd[k] ? ' checked' : '') + '><span class="ct">' +
+    (pre ? '<span class="pre">' + esc(pre) + '</span>' : '') + esc(title) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></label>';
+}
+function renderCheck(){
+  var h = '<div class="printhead"><div><h1>의원 정부사업 체크리스트</h1><p>자료 기준일 2026년 12월 15일 · 세부 내용은 정부 원문과 공문을 확인해 주세요.</p></div><img src="data:image/png;base64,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" alt="BORYUNG"></div>';
+  h += '<div class="ckhead noprint"><h2>체크리스트</h2><button class="btn" id="print">인쇄 · PDF 저장</button></div>';
+  h += '<p class="note noprint">챙긴 일을 눌러 표시해 두세요. 인쇄해 원내에 두고 쓰셔도 됩니다. 체크 표시는 이 휴대폰에만 저장되고 다른 곳으로 전송되지 않습니다.</p>';
+  h += '<div class="card ckbox"><h3>날짜가 정해진 일</h3>';
+  DAYEV.filter(function(e){ return !e.end; }).forEach(function(e){
+    var d = parse(e.d);
+    h += ckRow('cal:' + e.id + ':' + e.d, e.t, e.it.cat === '필수' ? '' : e.it.cat, d.getFullYear() + '.' + (d.getMonth()+1) + '.' + d.getDate());
+  });
+  h += '<h4>달 단위·날짜 미정</h4>';
+  var seen = {};
+  CAL.filter(function(e){ return !e.d; }).forEach(function(e){
+    if (seen[e.id]) return; seen[e.id] = 1;
+    var pre = e.id === 'result-indicator' ? '2027년 1분기' : e.m.slice(0,4) + '.' + (+e.m.slice(5)) + ' ' + e.w;
+    h += ckRow('calm:' + e.id, e.t, e.it.cat, pre);
+  });
+  UNDATED.forEach(function(id){ h += ckRow('ud:' + id, BY[id].title, BY[id].cat, '2027년 중'); });
+  h += '</div><div class="card ckbox"><h3>평소 반복 점검</h3>';
+  ROUTINE.forEach(function(r){ h += '<h4>' + esc(r.p) + '</h4>'; r.items.forEach(function(x, i){ h += ckRow('rt:' + r.p + ':' + i, x); }); });
+  h += '</div><div class="noprint" style="text-align:right"><button class="btn ghost" id="ckreset">체크 모두 지우기</button></div>';
+  document.getElementById('v-check').innerHTML = h;
+}
+
+/* ---------- 상세 ---------- */
+function blocks(b){
+  return b.map(function(x){
+    if (typeof x === 'string') return '<p>' + hl(x) + '</p>';
+    return '<ul>' + x.ul.map(function(li){ return '<li>' + hl(li) + '</li>'; }).join('') + '</ul>';
+  }).join('');
+}
+function datesBox(it){
+  var rows = [];
+  if (it.date){
+    var n = dd(it.date), d = parse(it.date);
+    var k = it.monthOnly ? esc(it.dateLabel) + '부터' + ddTag(n) : (d.getFullYear() !== T.getFullYear() ? d.getFullYear() + '년 ' : '') + md(it.date) + ' (' + WD[d.getDay()] + ')' + ddTag(n);
+    rows.push('<div><span class="dk">' + k + '</span><span class="dv">' + esc(DATE_NOTE[it.id] || '') + '</span></div>');
+  }
+  (it.extraDates || []).forEach(function(x){
+    rows.push('<div><span class="dk">' + md(x.date) + ' (' + WD[parse(x.date).getDay()] + ')' + ddTag(dd(x.date)) + '</span><span class="dv">' + esc(EXTRA_NOTE[it.id] || '') + '</span></div>');
+  });
+  if (!it.date && it.dateLabel) rows.push('<div><span class="dk">' + esc(it.dateLabel) + '</span><span class="dv">' + esc(DATE_NOTE[it.id] || '') + '</span></div>');
+  if (!it.date && !it.dateLabel) rows.push('<div><span class="dk">상시</span><span class="dv">정해진 날짜 없이 평소에 갖춰 두는 항목' + (it.only ? ' · ' + esc(it.only) : '') + '</span></div>');
+  return '<div class="card dates">' + rows.join('') + '</div>';
+}
+function renderDetail(it){
+  var i = ITEMS.indexOf(it), prev = ITEMS[i-1], next = ITEMS[i+1];
+  var secs = it.sections.slice().sort(function(a,b){ return SEC_ORDER.indexOf(a.k) - SEC_ORDER.indexOf(b.k); });
+  var h = '<div class="labels">' + catTag(it.cat) + (it.tentative ? '<span class="tag">' + esc(it.tentative) + '</span>' : '') + (it.only ? '<span class="tag">' + esc(it.only) + '</span>' : '') + '</div>';
+  h += '<h2 id="dtitle">' + esc(it.title) + '</h2>' + datesBox(it) + '<p class="lead">' + hl(it.summary) + '</p>';
+  h += '<section class="glance"><h3>한눈에 보기</h3><ul>' + it.glance.map(function(g){ return '<li>' + hl(g) + '</li>'; }).join('') + '</ul></section>';
+  if (it.steps) h += '<div class="steps" aria-label="재처리 순서">' + it.steps.map(function(s, k){ return '<span>' + (k+1) + '. ' + esc(s) + '</span>'; }).join('<i>›</i>') + '</div>';
+  secs.forEach(function(s){
+    h += '<details class="card sec' + (s.k === 'risk' ? ' risk' : '') + '"' + (OPEN[s.k] ? ' open' : '') + '><summary>' + esc(s.t) + '</summary><div class="bd">' + blocks(s.b) + '</div></details>';
+  });
+  if (it.unknown && it.unknown.length) h += '<section class="unknown"><h3>아직 확인이 필요한 점</h3><ul>' + it.unknown.map(function(u){ return '<li>' + esc(u) + '</li>'; }).join('') + '</ul></section>';
+  h += '<nav class="pn"><button data-id="' + (prev ? prev.id : '') + '"' + (prev ? '' : ' disabled') + '><small>‹ 이전 항목</small><span>' + (prev ? esc(prev.title) : '') + '</span></button>' +
+       '<button data-id="' + (next ? next.id : '') + '"' + (next ? '' : ' disabled') + '><small>다음 항목 ›</small><span>' + (next ? esc(next.title) : '') + '</span></button></nav>';
+  document.getElementById('detail').innerHTML = h;
+  document.getElementById('bt').textContent = it.title;
+}
+var sheet = document.getElementById('sheet'), lastScroll = 0;
+function showDetail(id){
+  var it = BY[id]; if (!it) return;
+  if (sheet.hidden){ lastScroll = window.scrollY; sheet.classList.remove('in'); void sheet.offsetWidth; sheet.classList.add('in'); }
+  renderDetail(it); sheet.hidden = false; sheet.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  document.title = it.title + ' · 의원 정부사업 한눈에';
+}
+function hideDetail(){ sheet.hidden = true; document.body.style.overflow = ''; document.title = '의원 정부사업 한눈에'; window.scrollTo(0, lastScroll); }
+function openItem(id){
+  if (!BY[id]) return;
+  if (location.hash !== '#' + id){ if (sheet.hidden) history.pushState({d: id}, '', '#' + id); else history.replaceState({d: id}, '', '#' + id); }
+  showDetail(id);
+}
+function closeItem(){
+  if (history.state && history.state.d) history.back();
+  else { history.replaceState(null, '', location.pathname + location.search); hideDetail(); }
+}
+function syncHash(){ var id = location.hash.slice(1); if (BY[id]) showDetail(id); else if (!sheet.hidden) hideDetail(); }
+window.addEventListener('popstate', syncHash); window.addEventListener('hashchange', syncHash);
+
+/* ---------- 탭 ---------- */
+function setTab(v){
+  document.querySelectorAll('.bnav button').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.v === v)); });
+  ['home','cal','all','check'].forEach(function(k){ document.getElementById('v-' + k).hidden = k !== v; });
+  try { sessionStorage.setItem('cg-tab', v); } catch(e){}
+  window.scrollTo(0, 0);
+  if (v === 'cal') renderCal();
+}
+
+document.addEventListener('click', function(e){
+  var t;
+  if ((t = e.target.closest('[data-id]')) && t.dataset.id){ e.preventDefault(); openItem(t.dataset.id); return; }
+  if ((t = e.target.closest('.bnav button'))){ setTab(t.dataset.v); return; }
+  if ((t = e.target.closest('[data-gocal]'))){ goMonth(t.dataset.gocal); setTab('cal'); return; }
+  if ((t = e.target.closest('[data-gocat]'))){ filt = t.dataset.gocat; query = ''; document.getElementById('q').value = ''; renderChips(); renderList(); setTab('all'); return; }
+  if ((t = e.target.closest('[data-mk]'))){ goMonth(t.dataset.mk); return; }
+  if ((t = e.target.closest('[data-mode]'))){ calMode = t.dataset.mode; calSel = null; renderCal(); return; }
+  if ((t = e.target.closest('[data-step]'))){ var s = calY*12 + calM + (+t.dataset.step); calY = Math.floor(s/12); calM = s % 12; calSel = null; renderCal(); return; }
+  if ((t = e.target.closest('[data-day]'))){ calSel = calSel === t.dataset.day ? null : t.dataset.day; renderCal(); return; }
+  if (e.target.closest('[data-clearday]')){ calSel = null; renderCal(); return; }
+  if ((t = e.target.closest('.chip'))){ filt = t.dataset.f; renderChips(); renderList(); return; }
+  if (e.target.closest('#back')){ closeItem(); return; }
+  if (e.target.closest('#print')){ window.print(); return; }
+  if (e.target.closest('#ckreset')){ ckd = {}; saveCk(); renderCheck(); return; }
+});
+document.addEventListener('change', function(e){
+  var c = e.target.closest('input[data-ck]'); if (!c) return;
+  if (c.checked) ckd[c.dataset.ck] = 1; else delete ckd[c.dataset.ck]; saveCk();
+});
+document.getElementById('q').addEventListener('input', function(e){ query = e.target.value; renderList(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !sheet.hidden) closeItem(); });
+
+/* ---------- 시작 ---------- */
+document.getElementById('today').textContent = '오늘 ' + (T.getMonth()+1) + '월 ' + T.getDate() + '일 ' + WD[T.getDay()] + '요일';
+document.getElementById('allcount').textContent = '총 ' + ITEMS.length + '개';
+document.getElementById('foot').innerHTML = '자료 기준일 2026년 12월 15일. 세부 내용과 최신 변경 사항은 정부 원문과 공문을 확인해 주세요. D-day는 이 휴대폰의 오늘 날짜 기준입니다.';
+renderHome(); renderChips(); renderList(); renderCal(); renderCheck();
+try { var st = sessionStorage.getItem('cg-tab'); if (st) setTab(st); } catch(e){}
+var start = location.hash.slice(1);
+if (BY[start]){ history.replaceState(null, '', location.pathname + location.search); history.pushState({d: start}, '', '#' + start); showDetail(start); }
+})();
+</script>
+</body>
+</html>
